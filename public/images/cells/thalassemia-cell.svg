@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  <defs>
+    <!-- Outer Rim Pale Hemoglobin Gradient -->
+    <radialGradient id="tcRim" cx="36%" cy="32%" r="64%">
+      <stop offset="0%" stopColor="#f79aa6" />
+      <stop offset="35%" stopColor="#d94b5e" />
+      <stop offset="70%" stopColor="#9e1e30" />
+      <stop offset="100%" stopColor="#540a14" />
+    </radialGradient>
+
+    <!-- Hypochromic Pale Intermediate Ring -->
+    <radialGradient id="tcPaleRing" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#fce4e7" stopOpacity="0.85" />
+      <stop offset="65%" stopColor="#f5bec6" stopOpacity="0.7" />
+      <stop offset="100%" stopColor="#d94b5e" stopOpacity="0" />
+    </radialGradient>
+
+    <!-- Central Target Hemoglobin Spot (Bullseye) -->
+    <radialGradient id="tcCenterSpot" cx="44%" cy="40%" r="55%">
+      <stop offset="0%" stopColor="#eb465a" />
+      <stop offset="45%" stopColor="#b52033" />
+      <stop offset="100%" stopColor="#630c18" />
+    </radialGradient>
+
+    <!-- Specular Gloss -->
+    <radialGradient id="tcGloss" cx="30%" cy="25%" r="25%">
+      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
+      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+    </radialGradient>
+
+    <!-- Soft Drop Shadow -->
+    <filter id="tcShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1f0206" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <g filter="url(#tcShadow)">
+    <!-- Base Outer Disc Rim -->
+    <circle cx="50" cy="50" r="39" fill="url(#tcRim)" />
+
+    <!-- Hypochromic Pale Zone (Thalassemia Clear Ring) -->
+    <circle cx="50" cy="50" r="28" fill="url(#tcPaleRing)" />
+
+    <!-- Distinct Central Hemoglobin Target Island (Codocyte / Bullseye) -->
+    <circle cx="50" cy="50" r="14" fill="url(#tcCenterSpot)" />
+    <circle cx="50" cy="50" r="13.5" stroke="#ffb3be" stroke-width="1.2" stroke-opacity="0.4" />
+
+    <!-- Specular Highlight on Shoulder -->
+    <ellipse
+      cx="37"
+      cy="32"
+      rx="12"
+      ry="5.5"
+      transform="rotate(-30 37 32)"
+      fill="url(#tcGloss)"
+    />
+
+    <!-- Outer Rim Edge Specular Arc -->
+    <circle cx="50" cy="50" r="38" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.35" />
+  </g>
+</svg>

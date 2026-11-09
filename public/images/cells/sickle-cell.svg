@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" width="140" height="90" fill="none">
+  <defs>
+    <!-- Sickle Cell Deep Volume Gradient -->
+    <linearGradient id="scBody" x1="15" y1="10" x2="115" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#f25064" />
+      <stop offset="25%" stopColor="#d12338" />
+      <stop offset="65%" stopColor="#8f0f20" />
+      <stop offset="100%" stopColor="#48050e" />
+    </linearGradient>
+
+    <!-- Polymerized Hemoglobin Fiber Texture Accent -->
+    <linearGradient id="scFiber" x1="20" y1="20" x2="120" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#ff96a4" stopOpacity="0.8" />
+      <stop offset="45%" stopColor="#e63c52" stopOpacity="0.3" />
+      <stop offset="100%" stopColor="#520712" stopOpacity="0" />
+    </linearGradient>
+
+    <!-- 3D Specular Rim Light -->
+    <linearGradient id="scRim" x1="30" y1="15" x2="90" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.75" />
+      <stop offset="50%" stopColor="#ffb8c2" stopOpacity="0.3" />
+      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+    </linearGradient>
+
+    <!-- Occlusion Shadow -->
+    <radialGradient id="scShadow" cx="50%" cy="60%" r="65%">
+      <stop offset="50%" stopColor="#240206" stopOpacity="0" />
+      <stop offset="100%" stopColor="#240206" stopOpacity="0.7" />
+    </radialGradient>
+
+    <!-- Soft Drop Shadow Filter -->
+    <filter id="scDrop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1f0206" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Sickle Cell Crescent Geometry with Drop Shadow -->
+  <g filter="url(#scDrop)">
+    <!-- Base Crescent Body -->
+    <path
+      d="M 12 73 C 24 35 56 12 108 20 C 124 22 131 29 122 34 C 88 47 48 57 32 82 C 26 89 16 88 12 73 Z"
+      fill="url(#scBody)"
+    />
+
+    <!-- Internal Rigid Fiber Core (Sickle Hemoglobin S Polymers) -->
+    <path
+      d="M 22 68 C 34 39 62 20 102 26 C 114 28 116 32 110 35 C 80 44 48 53 36 75 C 31 79 24 78 22 68 Z"
+      fill="url(#scFiber)"
+    />
+
+    <!-- Outer Curve Smooth Specular Highlight -->
+    <path
+      d="M 24 64 C 36 34 68 18 106 23"
+      stroke="url(#scRim)"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+
+    <!-- Secondary Gloss Accent -->
+    <path
+      d="M 45 32 C 65 24 88 24 100 27"
+      stroke="#ffffff"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-opacity="0.65"
+    />
+
+    <!-- Ambient Shadow Overlap -->
+    <path
+      d="M 12 73 C 24 35 56 12 108 20 C 124 22 131 29 122 34 C 88 47 48 57 32 82 C 26 89 16 88 12 73 Z"
+      fill="url(#scShadow)"
+    />
+  </g>
+</svg>

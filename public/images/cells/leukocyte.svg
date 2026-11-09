@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  <defs>
+    <!-- Translucent Cytoplasm Spherical Gradient -->
+    <radialGradient id="wbcCyto" cx="36%" cy="32%" r="65%">
+      <stop offset="0%" stopColor="#f3ecf8" />
+      <stop offset="40%" stopColor="#ded0ec" />
+      <stop offset="78%" stopColor="#bfa6dc" />
+      <stop offset="100%" stopColor="#8d6ab5" />
+    </radialGradient>
+
+    <!-- Deep Violet Nuclear Chromatin Gradient -->
+    <radialGradient id="wbcNucleus" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stopColor="#7a46ad" />
+      <stop offset="50%" stopColor="#552485" />
+      <stop offset="100%" stopColor="#2e0e4f" />
+    </radialGradient>
+
+    <!-- Specular Highlight on Cell Membrane -->
+    <radialGradient id="wbcGloss" cx="30%" cy="26%" r="28%">
+      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
+      <stop offset="60%" stopColor="#ffffff" stopOpacity="0.2" />
+      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+    </radialGradient>
+
+    <!-- Soft Drop Shadow -->
+    <filter id="wbcShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1b082e" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <g filter="url(#wbcShadow)">
+    <!-- Spherical Cytoplasm Cell Membrane -->
+    <circle cx="50" cy="50" r="41" fill="url(#wbcCyto)" />
+    <circle cx="50" cy="50" r="40" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.45" />
+
+    <!-- Cytoplasmic Granules -->
+    <g fill="#7e5aa3" opacity="0.45">
+      <circle cx="28" cy="34" r="1.8" />
+      <circle cx="34" cy="24" r="1.5" />
+      <circle cx="68" cy="32" r="2.2" />
+      <circle cx="74" cy="46" r="1.6" />
+      <circle cx="64" cy="70" r="2" />
+      <circle cx="34" cy="72" r="1.8" />
+      <circle cx="22" cy="56" r="1.5" />
+      <circle cx="52" cy="22" r="1.7" />
+    </g>
+
+    <!-- Characteristic Multi-Lobed Nucleus (3-4 Lobes with Connecting Bridges) -->
+    <!-- Lobe 1 (Top Left) -->
+    <circle cx="40" cy="42" r="12" fill="url(#wbcNucleus)" />
+    <!-- Lobe 2 (Top Right) -->
+    <circle cx="58" cy="38" r="11" fill="url(#wbcNucleus)" />
+    <!-- Lobe 3 (Bottom Right) -->
+    <circle cx="59" cy="59" r="12.5" fill="url(#wbcNucleus)" />
+    <!-- Lobe 4 (Bottom Left) -->
+    <circle cx="42" cy="62" r="9.5" fill="url(#wbcNucleus)" />
+
+    <!-- Inter-Lobar Chromatin Bridges -->
+    <path
+      d="M 46 40 Q 51 36 54 38"
+      stroke="#451872"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 59 47 Q 63 52 59 54"
+      stroke="#451872"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 52 64 Q 48 67 44 62"
+      stroke="#451872"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+    <!-- Spherical Surface Specular Sheen -->
+    <ellipse
+      cx="35"
+      cy="28"
+      rx="14"
+      ry="6.5"
+      transform="rotate(-26 35 28)"
+      fill="url(#wbcGloss)"
+    />
+  </g>
+</svg>

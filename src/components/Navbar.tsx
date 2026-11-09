@@ -1,0 +1,343 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { ChevronRight, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence, type Variants } from "motion/react";
+
+const NAV_LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#cells", label: "Cells" },
+  { href: "#focus", label: "Our Focus" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#members", label: "Members" },
+  { href: "#enquiry", label: "Enquiry" },
+  { href: "#contact", label: "Contact" },
+];
+
+/* Bespoke Vector Logo Emblem matching the Reference Medallion */
+const NastcEmblem: React.FC<{ className?: string }> = ({ className = "w-11 h-11 sm:w-12 sm:h-12" }) => (
+  <div
+    className={`relative ${className} rounded-full bg-gradient-to-b from-[#faf5f0] to-[#f2e6dc] border border-[#c59a6c] shadow-xs flex items-center justify-center flex-shrink-0 overflow-hidden select-none transition-transform duration-300 group-hover:scale-105`}
+  >
+    {/* Concentric inner rim */}
+    <div className="absolute inset-[2px] rounded-full border border-[#c59a6c]/40 pointer-events-none" />
+
+    {/* Glossy 3D Ruby Blood Droplet */}
+    <svg viewBox="0 0 24 24" className="w-6 h-6 sm:w-7 sm:h-7 relative z-10 drop-shadow-xs" fill="none">
+      <path
+        d="M12 3C12 3 6.5 10.5 6.5 15C6.5 18.0376 8.96243 20.5 12 20.5C15.0376 20.5 17.5 18.0376 17.5 15C17.5 10.5 12 3 12 3Z"
+        fill="url(#dropletGradientNavbar)"
+      />
+      {/* Specular sheen reflection */}
+      <path
+        d="M9.8 8.8C9.1 10.4 8.5 12.6 8.7 14.8"
+        stroke="white"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeOpacity="0.85"
+      />
+      <circle cx="14.5" cy="16.5" r="0.75" fill="white" fillOpacity="0.75" />
+      <defs>
+        <linearGradient
+          id="dropletGradientNavbar"
+          x1="8"
+          y1="4"
+          x2="16"
+          y2="21"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#b31224" />
+          <stop offset="0.55" stopColor="#800d1b" />
+          <stop offset="1" stopColor="#540812" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+);
+
+export const Navbar: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const lastScrollYRef = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const lastScrollY = lastScrollYRef.current;
+      const delta = currentScrollY - lastScrollY;
+
+      // Always visible and transparent at top of page
+      if (currentScrollY <= 60) {
+        setIsVisible(true);
+        setIsScrolled(false);
+      } else {
+        setIsScrolled(true);
+
+        if (menuOpen) {
+          setIsVisible(true);
+        } else if (delta > 8 && currentScrollY > 120) {
+          // Scrolling down: hide navbar
+          setIsVisible(false);
+        } else if (delta < -6) {
+          // Scrolling up: reveal navbar
+          setIsVisible(true);
+        }
+      }
+
+      lastScrollYRef.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    const sectionIds = NAV_LINKS.map((link) => link.href.substring(1));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -45% 0px" }
+    );
+
+    sectionIds.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  // Smooth scroll handler without hash in URL
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    document.body.style.overflow = "";
+
+    // Remove any existing hash from address bar
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+
+    const element = document.getElementById(targetId);
+    if (element) {
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: "smooth" });
+      }, 50);
+    }
+  };
+
+  // Motion animation variants for fullscreen menu
+  const menuContainerVariants: Variants = {
+    hidden: { opacity: 0, y: "-100%" },
+    visible: {
+      opacity: 1,
+      y: "0%",
+      transition: {
+        duration: 0.45,
+        ease: [0.16, 1, 0.3, 1] as const,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: "-100%",
+      transition: {
+        duration: 0.35,
+        ease: [0.7, 0, 0.84, 0] as const,
+      },
+    },
+  };
+
+  const navListVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.06,
+        delayChildren: 0.2,
+      },
+    },
+    exit: {
+      opacity: 0,
+      transition: {
+        staggerChildren: 0.03,
+        staggerDirection: -1,
+      },
+    },
+  };
+
+  // Staggered reveal animation from bottom to up one by one
+  const navItemVariants: Variants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: [0.16, 1, 0.3, 1] as const,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: 20,
+      transition: { duration: 0.2 },
+    },
+  };
+
+  return (
+    <>
+      {/* The Single Header - Fixed at Top with z-50, Full Width, Smart Hide-on-Scroll */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full ${
+          !isVisible && !menuOpen ? "-translate-y-full shadow-none" : "translate-y-0"
+        } ${
+          menuOpen
+            ? "bg-[#faf5f0] border-b border-[#231618]/10 py-5"
+            : isScrolled
+            ? "bg-[#faf5f0]/95 backdrop-blur-md border-b border-[#231618]/[0.08] shadow-xs py-3.5"
+            : "bg-transparent border-0 border-transparent shadow-none py-5"
+        }`}
+      >
+        <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-between gap-4">
+          {/* Logo & Brand Title */}
+          <Link
+            href="#top"
+            onClick={(e) => handleNavClick(e, "top")}
+            className="group flex items-center gap-3.5 sm:gap-4 no-underline flex-shrink-0 select-none"
+          >
+            <NastcEmblem className="w-11 h-11 sm:w-12 sm:h-12" />
+            <div className="flex flex-col">
+              <span className="font-serif font-bold text-xl sm:text-2xl tracking-wider text-[#231618] leading-none mb-1 group-hover:text-[#8a1422] transition-colors">
+                NASTC
+              </span>
+              <span className="text-[11px] sm:text-xs text-[#5c4a47] leading-tight font-medium tracking-tight group-hover:text-[#231618] transition-colors max-w-[240px] sm:max-w-none">
+                National Alliance for Sickle Cell and Thalassemia Control
+              </span>
+            </div>
+          </Link>
+
+          {/* Right Action Area: Contact + Collapsible Menu Toggle */}
+          <div className="flex items-center gap-3 sm:gap-5">
+            {/* Join Alliance Button: 0 border-radius, turns white on hover */}
+            <Link
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "contact")}
+              className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 shadow-sm active:scale-[0.98]"
+            >
+              <span>Join Alliance</span>
+              <ArrowRight className="w-3.5 h-3.5 -rotate-45 transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:translate-x-1" />
+            </Link>
+
+            {/* Menu Toggle Button (2 bars: one bigger, one smaller, highly visible with subtle hover animation) */}
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="p-2 flex flex-col justify-center items-end gap-[6px] w-11 h-11 cursor-pointer group select-none transition-transform duration-200 hover:scale-105 active:scale-95"
+            >
+              <span
+                className={`h-[2.5px] rounded-full transition-all duration-300 origin-center ${
+                  menuOpen
+                    ? "w-6 bg-[#231618] rotate-45 translate-y-[4px]"
+                    : isScrolled
+                    ? "w-7 bg-[#231618] group-hover:bg-[#8a1422] group-hover:-translate-x-0.5"
+                    : "w-7 bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] group-hover:bg-white/80 group-hover:-translate-x-0.5"
+                }`}
+              />
+              <span
+                className={`h-[2.5px] rounded-full transition-all duration-300 origin-center ${
+                  menuOpen
+                    ? "w-6 bg-[#231618] -rotate-45 -translate-y-[4px]"
+                    : isScrolled
+                    ? "w-[18px] bg-[#231618] group-hover:w-7 group-hover:bg-[#8a1422]"
+                    : "w-[18px] bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] group-hover:w-7 group-hover:bg-white/80"
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-Height Animated Collapsible Navigation Menu (Pure Nav Links revealed bottom-to-up) */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            variants={menuContainerVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-40 w-full h-[100dvh] min-h-screen bg-[#faf5f0] text-[#231618] pt-28 pb-12 flex flex-col justify-center items-center overflow-y-auto"
+          >
+            {/* Centered Navigation Links Grid */}
+            <div className="w-full max-w-4xl px-6 sm:px-10 mx-auto my-auto">
+              <motion.div
+                variants={navListVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="grid grid-cols-1 md:grid-cols-2 gap-x-12 sm:gap-x-16 gap-y-3 sm:gap-y-4"
+              >
+                {NAV_LINKS.map((link, idx) => {
+                  const isActive = activeSection === link.href.substring(1);
+                  return (
+                    <motion.div key={link.href} variants={navItemVariants}>
+                      <Link
+                        href={link.href}
+                        onClick={(e) => handleNavClick(e, link.href.substring(1))}
+                        className={`group flex items-baseline justify-between py-3.5 sm:py-4 border-b transition-all duration-200 ${
+                          isActive
+                            ? "border-[#8a1422] text-[#8a1422]"
+                            : "border-[#231618]/12 text-[#231618] hover:border-[#8a1422] hover:text-[#8a1422]"
+                        }`}
+                      >
+                        <div className="flex items-baseline gap-4 sm:gap-6">
+                          <span className="text-xs sm:text-sm font-mono text-[#a89694] group-hover:text-[#8a1422] transition-colors">
+                            0{idx + 1}
+                          </span>
+                          <span className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight group-hover:translate-x-2 transition-transform duration-200">
+                            {link.label}
+                          </span>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-[#a89694] group-hover:text-[#8a1422] group-hover:translate-x-1.5 transition-all" />
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
