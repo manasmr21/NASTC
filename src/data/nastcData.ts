@@ -10,7 +10,7 @@ export const CONTACT_DATA: ContactInfo = {
     pincode: "751030",
     country: "India",
   },
-  email: "contact@nastcindia.org",
+  email: "official.nastc@gmail.com",
   phones: ["+91 8763528433", "+91 7205835346"],
   registrationNo: "Registered under Trusts Act, Government of Odisha | PAN: AABTN3060M",
 };

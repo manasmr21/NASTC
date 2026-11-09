@@ -51,14 +51,6 @@ export const Footer: React.FC = () => {
     document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <footer id="contact" className="w-full relative overflow-hidden select-none">
       {/* Top Banner: Warm Ivory "Join Us" Call-To-Action Strip */}
@@ -111,7 +103,7 @@ export const Footer: React.FC = () => {
                 NASTC
               </span>
               <span className="text-xs sm:text-[13px] text-white/80 font-sans font-normal leading-tight">
-                National Alliance for Sickle Cell and Thalassemia Control, Bhubaneswar, Odisha
+                National Alliance for Sickle Cell and Thalassemia Control
               </span>
             </div>
           </div>
@@ -208,37 +200,11 @@ export const Footer: React.FC = () => {
           {/* Hairline Divider */}
           <div className="w-full h-[1px] bg-white/15 my-6 sm:my-8" />
 
-          {/* Bottom Legal Copyright & Navigation Strip */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75 font-sans">
-            <p className="text-center sm:text-left">
+          {/* Bottom Legal Copyright Strip */}
+          <div className="text-center text-xs text-white/75 font-sans">
+            <p>
               © 2026 NASTC. National Alliance for Sickle Cell and Thalassemia Control. All rights reserved.
             </p>
-
-            <div className="flex items-center gap-3 text-xs text-white/80 font-sans">
-              <a
-                href="#top"
-                onClick={handleScrollToTop}
-                className="hover:text-white transition-colors"
-              >
-                Home
-              </a>
-              <span className="text-white/30">|</span>
-              <span className="hover:text-white transition-colors cursor-pointer">
-                Privacy Policy
-              </span>
-              <span className="text-white/30">|</span>
-              <span className="hover:text-white transition-colors cursor-pointer">
-                Sitemap
-              </span>
-              <span className="text-white/30">|</span>
-              <a
-                href="#contact"
-                onClick={handleScrollToContact}
-                className="hover:text-white transition-colors"
-              >
-                Contact
-              </a>
-            </div>
           </div>
         </motion.div>
       </div>
