@@ -117,6 +117,30 @@ const OBJECTIVES: ObjectiveItem[] = [
     expectedOutcome:
       "Patients and caregivers who feel supported, follow treatment more consistently, and are able to access the financial and social assistance available to them.",
   },
+  {
+    id: "collaboration",
+    number: "05",
+    tabTitle: "05 · Collaboration & Partnerships",
+    titlePrimary: "Collaboration and",
+    titleSecondary: "Strategic Partnerships",
+    desc: "Controlling SCD and Thalassemia across a country as large and diverse as India is beyond the capacity of any single organisation. The fifth objective is to build strong partnerships so that efforts are coordinated, resourced and sustained.",
+    pillars: [
+      {
+        heading: "Multi-Stakeholder Alliances & Coordinated Action",
+        text: "Partners include government health missions, NGOs, state governments, community organisations and research institutions—each bringing vital infrastructure, funding, community trust, and specialized clinical capability.",
+      },
+      {
+        heading: "Inter-Sectoral Convergence & Resource Sharing",
+        text: "Bringing health, tribal welfare, education, and social justice together so that a patient's medical and social needs are met while sharing facilities, trained personnel, and diagnostic outreach channels.",
+      },
+      {
+        heading: "Policy-Level Advocacy & Scalable Replicable Models",
+        text: "Advocating for sustainable funding and integration into mainstream public health strategies, creating cooperative operational models that can be adapted and replicated across all affected Indian states.",
+      },
+    ],
+    expectedOutcome:
+      "Stronger coordination, more efficient use of resources, and programmes that continue and expand over the long term.",
+  },
 ];
 
 /**
@@ -137,52 +161,54 @@ const SkeletonCurtain: React.FC<{
   className = "",
   isActive = true,
 }) => {
-  return (
-    <div className={`relative overflow-hidden ${className}`}>
-      {/* Actual Content underneath */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={isActive ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 0.05, delay: delay + duration * 0.42 }}
-        className="w-full h-full"
-      >
-        {children}
-      </motion.div>
+    return (
+      <div className={`relative overflow-hidden ${className}`}>
+        {/* Actual Content underneath */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isActive ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.05, delay: delay + duration * 0.42 }}
+          className="w-full h-full"
+        >
+          {children}
+        </motion.div>
 
-      {/* Gray-ish Skeleton Curtain Overlay */}
-      <motion.div
-        initial={{ left: "0%", width: "100%" }}
-        animate={
-          isActive
-            ? {
+        {/* Gray-ish Skeleton Curtain Overlay */}
+        <motion.div
+          initial={{ left: "0%", width: "100%" }}
+          animate={
+            isActive
+              ? {
                 left: ["0%", "0%", "100%"],
                 width: ["100%", "100%", "0%"],
               }
-            : { left: "0%", width: "100%" }
-        }
-        transition={{
-          duration,
-          times: [0, 0.42, 1],
-          ease: [0.65, 0, 0.35, 1],
-          delay,
-        }}
-        className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-r from-[#ded6cf] via-[#e8e2dc] to-[#ded6cf]"
-      />
-    </div>
-  );
-};
+              : { left: "0%", width: "100%" }
+          }
+          transition={{
+            duration,
+            times: [0, 0.42, 1],
+            ease: [0.65, 0, 0.35, 1],
+            delay,
+          }}
+          className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-r from-[#ded6cf] via-[#e8e2dc] to-[#ded6cf]"
+        />
+      </div>
+    );
+  };
 
 interface FocusSectionProps {
   isLoaded?: boolean;
+  skipAnimations?: boolean;
 }
 
-export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true }) => {
+export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true, skipAnimations = false }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
   const inViewTrigger = useInView(carouselRef, { once: true, amount: 0.15 });
 
   // Only animate when the section is in view AND the initial site loading is complete!
-  const hasRevealed = isLoaded && inViewTrigger;
+  // If returning via client navigation, immediately revealed without delay
+  const hasRevealed = isLoaded && (skipAnimations || inViewTrigger);
 
   const activeObjective = OBJECTIVES[currentIndex];
 
@@ -210,10 +236,11 @@ export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true }) =
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Header with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={skipAnimations ? false : { opacity: 0, y: 25 }}
+          whileInView={skipAnimations ? undefined : { opacity: 1, y: 0 }}
+          animate={skipAnimations ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: skipAnimations ? 0 : 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-4"
         >
           {/* Eyebrow */}

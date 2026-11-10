@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
+import { ROW_1, ROW_2, ROW_3 } from "@/constants/gallery";
 
 interface GalleryImage {
   src: string;
@@ -12,75 +13,6 @@ interface GalleryImage {
   width: number;
   height: number;
 }
-
-const ROW_1: GalleryImage[] = [
-  {
-    src: "/images/gallery/gallery_r1_1.jpg",
-    alt: "Physician clinical consultation and screening session",
-    width: 606,
-    height: 250,
-  },
-  {
-    src: "/images/gallery/gallery_r1_2.jpg",
-    alt: "NASTC volunteer outreach youth team",
-    width: 502,
-    height: 250,
-  },
-  {
-    src: "/images/gallery/gallery_r1_3.jpg",
-    alt: "Medical seminar and awareness address by NASTC leadership",
-    width: 496,
-    height: 250,
-  },
-];
-
-const ROW_2: GalleryImage[] = [
-  {
-    src: "/images/gallery/gallery_r2_1.jpg",
-    alt: "Pediatric screening and oral examination checkup",
-    width: 408,
-    height: 204,
-  },
-  {
-    src: "/images/gallery/gallery_r2_2.jpg",
-    alt: "College campus educational presentation on hemoglobinopathies",
-    width: 416,
-    height: 204,
-  },
-  {
-    src: "/images/gallery/gallery_r2_3.jpg",
-    alt: "Volunteers recording patient registration and screening details",
-    width: 414,
-    height: 204,
-  },
-  {
-    src: "/images/gallery/gallery_r2_4.jpg",
-    alt: "Community awareness canopy and field mobilization desk",
-    width: 350,
-    height: 204,
-  },
-];
-
-const ROW_3: GalleryImage[] = [
-  {
-    src: "/images/gallery/gallery_r3_1.jpg",
-    alt: "Participants queueing at outdoor hemoglobin screening tents",
-    width: 538,
-    height: 196,
-  },
-  {
-    src: "/images/gallery/gallery_r3_2.jpg",
-    alt: "Community educational wall mural painting initiative",
-    width: 528,
-    height: 196,
-  },
-  {
-    src: "/images/gallery/gallery_r3_3.jpg",
-    alt: "Environmental health and community sapling plantation drive",
-    width: 538,
-    height: 196,
-  },
-];
 
 interface GalleryRowProps {
   images: GalleryImage[];
@@ -300,26 +232,19 @@ export const GallerySection: React.FC = () => {
           />
         </motion.div>
 
-        {/* Bottom Call to Action Pill Button with Scroll Reveal */}
+        {/* Bottom Call to Action Button with Sharp Corners */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 sm:mt-6 flex justify-center"
+          className="mt-6 sm:mt-8 flex justify-center"
         >
           <Link
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              if (window.location.hash) {
-                window.history.replaceState(null, "", window.location.pathname);
-              }
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="group inline-flex items-center gap-2 px-6 py-2 rounded-full border border-[#8a1422] text-[#8a1422] text-xs font-semibold tracking-wider hover:bg-[#8a1422] hover:text-white transition-all duration-300 shadow-xs active:scale-95"
+            href="/gallery"
+            className="group inline-flex items-center gap-2.5 px-7 py-2.5 rounded-none border border-[#8a1422] bg-white text-[#8a1422] text-xs font-semibold uppercase tracking-wider hover:bg-[#8a1422] hover:text-white transition-all duration-300 shadow-xs"
           >
-            <span>View More</span>
+            <span>View Full Gallery</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </motion.div>

@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   MapPin,
   Mail,
@@ -9,33 +11,52 @@ import {
   FileText,
   ArrowRight,
   ArrowUpRight,
+  Award,
 } from "lucide-react";
+
+/* Clean Inline Instagram Icon */
+const InstagramIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
 import { motion } from "motion/react";
 import { CONTACT_DATA } from "@/data/nastcData";
 
-/* Concentric Red Biological Cell Medallion matching the exact reference icon */
+/* Official NASTC Circular Logo Emblem in Footer */
 const FooterEmblem: React.FC = () => (
-  <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center flex-shrink-0 select-none">
-    <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
-      <circle cx="50" cy="50" r="46" stroke="#ff8595" strokeWidth="1" strokeOpacity="0.3" />
-      <circle cx="50" cy="50" r="40" stroke="#ff8595" strokeWidth="1" strokeOpacity="0.45" />
-      <circle cx="50" cy="50" r="33" stroke="#ff8595" strokeWidth="1.2" strokeOpacity="0.6" />
-      <circle cx="50" cy="50" r="26" stroke="#ff8595" strokeWidth="1.4" strokeOpacity="0.75" />
-      <circle cx="50" cy="50" r="18" fill="url(#footerCoreGrad)" />
-      <defs>
-        <radialGradient id="footerCoreGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff4d64" />
-          <stop offset="55%" stopColor="#c4162a" />
-          <stop offset="100%" stopColor="#7a0a16" />
-        </radialGradient>
-      </defs>
-    </svg>
+  <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center flex-shrink-0 select-none bg-[#faf5f0] p-0.5 shadow-sm">
+    <Image
+      src="/images/logo.png"
+      alt="NASTC Official Logo"
+      width={48}
+      height={48}
+      className="w-full h-full object-contain rounded-full select-none"
+    />
   </div>
 );
 
 export const Footer: React.FC = () => {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHomePage = pathname === "/";
+
   const handleScrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    if (!isHomePage) {
+      router.push("/");
+      return;
+    }
     if (window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname);
     }
@@ -45,6 +66,10 @@ export const Footer: React.FC = () => {
 
   const handleScrollToEnquiry = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    if (!isHomePage) {
+      router.push("/#enquiry");
+      return;
+    }
     if (window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname);
     }
@@ -150,16 +175,16 @@ export const Footer: React.FC = () => {
                   onClick={handleScrollToTop}
                   className="inline-flex items-center gap-1 text-xs text-white underline underline-offset-4 hover:text-white/80 transition-colors mt-2"
                 >
-                  <span>Visit Our Website</span>
+                  <span>Back to Top</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
 
-            {/* Column 3: PHONE NUMBERS */}
+            {/* Column 3: CONTACT */}
             <div>
               <h4 className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase mb-3 font-sans">
-                PHONE NUMBERS
+                CONTACT
               </h4>
               <div className="flex items-start gap-2.5 font-sans">
                 <Phone className="w-4 h-4 text-white/70 flex-shrink-0 mt-0.5" />
@@ -177,33 +202,45 @@ export const Footer: React.FC = () => {
               </div>
             </div>
 
-            {/* Column 4: LEGAL IDENTITY */}
+            {/* Column 4: QUICK LINKS & SOCIALS */}
             <div>
               <h4 className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase mb-3 font-sans">
-                LEGAL IDENTITY
+                QUICK LINKS
               </h4>
-              <div className="flex items-start gap-2.5 leading-relaxed font-sans">
-                <FileText className="w-4 h-4 text-white/70 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="mb-2">
-                    Registered under Trusts Act,<br />
-                    Government of Odisha
-                  </p>
-                  <p className="font-mono text-[11px] font-semibold text-white tracking-wide">
-                    PAN : AABTN3060M
-                  </p>
-                </div>
-              </div>
+                <ul className="space-y-2 font-sans text-xs mb-5">
+                  <li>
+                    <Link
+                      href="/achievements"
+                      className="inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-colors group"
+                    >
+                      <Award className="w-3.5 h-3.5 text-[#ff8595]" />
+                      <span className="underline underline-offset-2">Achievements & Milestones</span>
+                    </Link>
+                  </li>
+                </ul>
+
+                <h4 className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase mb-2.5 font-sans">
+                  SOCIALS
+                </h4>
+                <a
+                  href="https://www.instagram.com/official.nastc?xtok=eWhkbHpjeWoydmZq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs text-white/90 hover:text-[#ff8595] transition-colors group"
+                >
+                  <InstagramIcon className="w-4 h-4 text-[#ff8595] group-hover:scale-110 transition-transform" />
+                  <span className="font-sans">@official.nastc</span>
+                </a>
             </div>
           </div>
 
           {/* Hairline Divider */}
           <div className="w-full h-[1px] bg-white/15 my-6 sm:my-8" />
 
-          {/* Bottom Legal Copyright Strip */}
-          <div className="text-center text-xs text-white/75 font-sans">
+          {/* Bottom Legal Registration Strip (Instead of copyright) */}
+          <div className="text-center text-xs text-white/80 font-sans tracking-wide">
             <p>
-              © 2026 NASTC. National Alliance for Sickle Cell and Thalassemia Control. All rights reserved.
+              Registered under Society Act (No.XXI of 1860).
             </p>
           </div>
         </motion.div>

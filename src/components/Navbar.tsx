@@ -1,62 +1,53 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "motion/react";
 
-const NAV_LINKS = [
+interface NavLinkItem {
+  href: string;
+  label: string;
+  isRoute?: boolean;
+}
+
+const NAV_LINKS: NavLinkItem[] = [
   { href: "#about", label: "About" },
-  { href: "#cells", label: "Cells" },
+  { href: "#diseases", label: "Diseases" },
   { href: "#focus", label: "Our Focus" },
-  { href: "#gallery", label: "Gallery" },
+  { href: "/achievements", label: "Achievements", isRoute: true },
+  { href: "/gallery", label: "Gallery", isRoute: true },
   { href: "#members", label: "Members" },
+  { href: "/donate", label: "Donation", isRoute: true },
   { href: "#enquiry", label: "Enquiry" },
   { href: "#contact", label: "Contact" },
 ];
 
-/* Bespoke Vector Logo Emblem matching the Reference Medallion */
-const NastcEmblem: React.FC<{ className?: string }> = ({ className = "w-11 h-11 sm:w-12 sm:h-12" }) => (
+/* Official NASTC Circular Logo Emblem */
+const NastcEmblem: React.FC<{ className?: string }> = ({
+  className = "w-11 h-11 sm:w-12 sm:h-12",
+}) => (
   <div
-    className={`relative ${className} rounded-full bg-gradient-to-b from-[#faf5f0] to-[#f2e6dc] border border-[#c59a6c] shadow-xs flex items-center justify-center flex-shrink-0 overflow-hidden select-none transition-transform duration-300 group-hover:scale-105`}
+    className={`relative ${className} rounded-full shadow-xs flex items-center justify-center flex-shrink-0 overflow-hidden select-none transition-transform duration-300 group-hover:scale-105`}
   >
-    {/* Concentric inner rim */}
-    <div className="absolute inset-[2px] rounded-full border border-[#c59a6c]/40 pointer-events-none" />
-
-    {/* Glossy 3D Ruby Blood Droplet */}
-    <svg viewBox="0 0 24 24" className="w-6 h-6 sm:w-7 sm:h-7 relative z-10 drop-shadow-xs" fill="none">
-      <path
-        d="M12 3C12 3 6.5 10.5 6.5 15C6.5 18.0376 8.96243 20.5 12 20.5C15.0376 20.5 17.5 18.0376 17.5 15C17.5 10.5 12 3 12 3Z"
-        fill="url(#dropletGradientNavbar)"
-      />
-      {/* Specular sheen reflection */}
-      <path
-        d="M9.8 8.8C9.1 10.4 8.5 12.6 8.7 14.8"
-        stroke="white"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        strokeOpacity="0.85"
-      />
-      <circle cx="14.5" cy="16.5" r="0.75" fill="white" fillOpacity="0.75" />
-      <defs>
-        <linearGradient
-          id="dropletGradientNavbar"
-          x1="8"
-          y1="4"
-          x2="16"
-          y2="21"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#b31224" />
-          <stop offset="0.55" stopColor="#800d1b" />
-          <stop offset="1" stopColor="#540812" />
-        </linearGradient>
-      </defs>
-    </svg>
+    <Image
+      src="/images/logo.png"
+      alt="NASTC Official Logo"
+      width={48}
+      height={48}
+      className="w-full h-full object-contain rounded-full select-none"
+      priority
+    />
   </div>
 );
 
 export const Navbar: React.FC = () => {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHomePage = pathname === "/";
+
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,7 +60,7 @@ export const Navbar: React.FC = () => {
       const lastScrollY = lastScrollYRef.current;
       const delta = currentScrollY - lastScrollY;
 
-      // Always visible and transparent at top of page
+      // Always visible and transparent at top of page on home; on subpages always scrolled style
       if (currentScrollY <= 60) {
         setIsVisible(true);
         setIsScrolled(false);
@@ -93,22 +84,27 @@ export const Navbar: React.FC = () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    const sectionIds = NAV_LINKS.map((link) => link.href.substring(1));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -45% 0px" }
-    );
+    let observer: IntersectionObserver | null = null;
+    if (isHomePage) {
+      const sectionIds = NAV_LINKS.filter((link) => !link.isRoute && link.href.startsWith("#")).map(
+        (link) => link.href.substring(1)
+      );
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -45% 0px" }
+      );
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
+      sectionIds.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) observer?.observe(element);
+      });
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -120,9 +116,9 @@ export const Navbar: React.FC = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("keydown", handleKeyDown);
-      observer.disconnect();
+      if (observer) observer.disconnect();
     };
-  }, []);
+  }, [isHomePage]);
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -136,18 +132,37 @@ export const Navbar: React.FC = () => {
     };
   }, [menuOpen]);
 
-  // Smooth scroll handler without hash in URL
+  // Smooth scroll or route handler
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string
+    href: string,
+    isRoute?: boolean
   ) => {
     e.preventDefault();
     setMenuOpen(false);
     document.body.style.overflow = "";
 
-    // Remove any existing hash from address bar
+    if (isRoute || href.startsWith("/")) {
+      router.push(href);
+      return;
+    }
+
+    const targetId = href.startsWith("#") ? href.substring(1) : href;
+
+    if (!isHomePage) {
+      // If we are not on the homepage, navigate to homepage with hash
+      router.push(`/#${targetId}`);
+      return;
+    }
+
+    // On homepage: smooth scroll
     if (window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname);
+    }
+
+    if (targetId === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
 
     const element = document.getElementById(targetId);
@@ -219,21 +234,19 @@ export const Navbar: React.FC = () => {
     <>
       {/* The Single Header - Fixed at Top with z-50, Full Width, Smart Hide-on-Scroll */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full ${
-          !isVisible && !menuOpen ? "-translate-y-full shadow-none" : "translate-y-0"
-        } ${
-          menuOpen
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full ${!isVisible && !menuOpen ? "-translate-y-full shadow-none" : "translate-y-0"
+          } ${menuOpen
             ? "bg-[#faf5f0] border-b border-[#231618]/10 py-5"
-            : isScrolled
-            ? "bg-[#faf5f0]/95 backdrop-blur-md border-b border-[#231618]/[0.08] shadow-xs py-3.5"
-            : "bg-transparent border-0 border-transparent shadow-none py-5"
-        }`}
+            : isScrolled || !isHomePage
+              ? "bg-[#faf5f0]/95 backdrop-blur-md border-b border-[#231618]/[0.08] shadow-xs py-3.5"
+              : "bg-transparent border-0 border-transparent shadow-none py-5"
+          }`}
       >
         <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-between gap-4">
           {/* Logo & Brand Title */}
           <Link
-            href="#top"
-            onClick={(e) => handleNavClick(e, "top")}
+            href={isHomePage ? "#top" : "/"}
+            onClick={(e) => handleNavClick(e, isHomePage ? "top" : "/", !isHomePage)}
             className="group flex items-center gap-3.5 sm:gap-4 no-underline flex-shrink-0 select-none"
           >
             <NastcEmblem className="w-11 h-11 sm:w-12 sm:h-12" />
@@ -251,8 +264,8 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-3 sm:gap-5">
             {/* Join Alliance Button: 0 border-radius, turns white on hover */}
             <Link
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "contact")}
+              href={isHomePage ? "#contact" : "/#contact"}
+              onClick={(e) => handleNavClick(e, isHomePage ? "contact" : "/#contact")}
               className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 shadow-sm active:scale-[0.98]"
             >
               <span>Join Alliance</span>
@@ -266,22 +279,20 @@ export const Navbar: React.FC = () => {
               className="p-2 flex flex-col justify-center items-end gap-[6px] w-11 h-11 cursor-pointer group select-none transition-transform duration-200 hover:scale-105 active:scale-95"
             >
               <span
-                className={`h-[2.5px] rounded-full transition-all duration-300 origin-center ${
-                  menuOpen
+                className={`h-[2.5px] rounded-full transition-all duration-300 origin-center ${menuOpen
                     ? "w-6 bg-[#231618] rotate-45 translate-y-[4px]"
-                    : isScrolled
-                    ? "w-7 bg-[#231618] group-hover:bg-[#8a1422] group-hover:-translate-x-0.5"
-                    : "w-7 bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] group-hover:bg-white/80 group-hover:-translate-x-0.5"
-                }`}
+                    : isScrolled || !isHomePage
+                      ? "w-7 bg-[#231618] group-hover:bg-[#8a1422] group-hover:-translate-x-0.5"
+                      : "w-7 bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] group-hover:bg-white/80 group-hover:-translate-x-0.5"
+                  }`}
               />
               <span
-                className={`h-[2.5px] rounded-full transition-all duration-300 origin-center ${
-                  menuOpen
+                className={`h-[2.5px] rounded-full transition-all duration-300 origin-center ${menuOpen
                     ? "w-6 bg-[#231618] -rotate-45 -translate-y-[4px]"
-                    : isScrolled
-                    ? "w-[18px] bg-[#231618] group-hover:w-7 group-hover:bg-[#8a1422]"
-                    : "w-[18px] bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] group-hover:w-7 group-hover:bg-white/80"
-                }`}
+                    : isScrolled || !isHomePage
+                      ? "w-[18px] bg-[#231618] group-hover:w-7 group-hover:bg-[#8a1422]"
+                      : "w-[18px] bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] group-hover:w-7 group-hover:bg-white/80"
+                  }`}
               />
             </button>
           </div>
@@ -308,17 +319,18 @@ export const Navbar: React.FC = () => {
                 className="grid grid-cols-1 md:grid-cols-2 gap-x-12 sm:gap-x-16 gap-y-3 sm:gap-y-4"
               >
                 {NAV_LINKS.map((link, idx) => {
-                  const isActive = activeSection === link.href.substring(1);
+                  const isActive = link.isRoute
+                    ? pathname?.startsWith(link.href)
+                    : isHomePage && activeSection === link.href.substring(1);
                   return (
                     <motion.div key={link.href} variants={navItemVariants}>
                       <Link
                         href={link.href}
-                        onClick={(e) => handleNavClick(e, link.href.substring(1))}
-                        className={`group flex items-baseline justify-between py-3.5 sm:py-4 border-b transition-all duration-200 ${
-                          isActive
+                        onClick={(e) => handleNavClick(e, link.href, link.isRoute)}
+                        className={`group flex items-baseline justify-between py-3.5 sm:py-4 border-b transition-all duration-200 ${isActive
                             ? "border-[#8a1422] text-[#8a1422]"
                             : "border-[#231618]/12 text-[#231618] hover:border-[#8a1422] hover:text-[#8a1422]"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-baseline gap-4 sm:gap-6">
                           <span className="text-xs sm:text-sm font-mono text-[#a89694] group-hover:text-[#8a1422] transition-colors">

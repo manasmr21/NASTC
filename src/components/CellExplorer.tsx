@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { ChevronUp, ChevronDown, Clock, Dna, Activity } from "lucide-react";
+import Link from "next/link";
+import { ChevronUp, ChevronDown, Dna, Activity, ShieldCheck, ArrowRight } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -11,82 +12,106 @@ import {
   useSpring,
 } from "motion/react";
 
-interface CellItem {
+interface CellDiseaseItem {
   id: string;
   number: string;
   name: string;
   scientificName: string;
   image: string;
   category: string;
-  shortDesc: string;
-  lifespan: string;
-  hemoglobin: string;
-  membrane: string;
+  definition: string;
+  diagnosis: string;
+  inheritance: string;
+  welfare: string;
   clinicalImpact: string;
+  href: string;
 }
 
-const CELLS: CellItem[] = [
+const CELLS: CellDiseaseItem[] = [
   {
-    id: "erythrocyte",
+    id: "sickle-cell",
     number: "01",
-    name: "Normal Red Blood Cell",
-    scientificName: "Normocytic Normochromic Erythrocyte",
-    image: "/images/cells/rbc_biconcave.png",
-    category: "Healthy Physiology",
-    shortDesc:
-      "A flexible, biconcave disc engineered for maximum surface area and effortless deformation through tight microcapillaries.",
-    lifespan: "120 Days",
-    hemoglobin: "HbA (Normal Adult)",
-    membrane: "High Elastic Deformability",
-    clinicalImpact:
-      "Delivers steady oxygen to vital organs and brain tissues with smooth, laminar microvascular flow.",
-  },
-  {
-    id: "sickle",
-    number: "02",
-    name: "Sickle Cell Drepanocyte",
+    name: "Sickle Cell Disease",
     scientificName: "Drepanocyte (HbS Polymerization)",
     image: "/images/cells/sickle_cell_arch.png",
     category: "Hemoglobinopathy",
-    shortDesc:
-      "Rigid, fragile crescent structure formed when abnormal hemoglobin (HbS) polymerizes under deoxygenated conditions.",
-    lifespan: "10–20 Days",
-    hemoglobin: "HbS (β6 Point Mutation)",
-    membrane: "Rigid & Hyper-Adhesive",
+    definition:
+      "An inherited genetic blood disorder where abnormal hemoglobin S polymerizes under low oxygen conditions, turning flexible red cells into rigid, sticky sickles that obstruct microvascular blood flow.",
+    diagnosis: "Automated HPLC Test",
+    inheritance: "Autosomal Recessive",
+    welfare: "UDID Card Eligible",
     clinicalImpact:
-      "Capillary entrapment triggers severe vaso-occlusive bone pain crises, acute chest syndrome, and organ ischemia.",
+      "Capillary entrapment triggers severe episodic vaso-occlusive pain crises, acute chest syndrome, and chronic hemolytic anemia.",
+    href: "/diseases/sickle-cell",
   },
   {
     id: "thalassemia",
-    number: "03",
-    name: "Thalassemia Target Cell",
+    number: "02",
+    name: "Thalassemia",
     scientificName: "Microcytic Hypochromic Codocyte",
     image: "/images/cells/thalassemia-cell.png",
     category: "Globin Chain Defect",
-    shortDesc:
-      "Thin, pale erythrocyte with reduced hemoglobin synthesis displaying a characteristic 'bullseye' target membrane appearance.",
-    lifespan: "30–50 Days",
-    hemoglobin: "Imbalanced Globin Chains (α/β)",
-    membrane: "Microcytic & Fragile",
+    definition:
+      "A hereditary hemoglobin disorder caused by impaired alpha or beta-globin chain synthesis, producing fragile, pale 'target' red blood cells, severe chronic anemia, and regular transfusion dependency.",
+    diagnosis: "HPLC Quantification (HbA2 & HbF)",
+    inheritance: "Autosomal Recessive",
+    welfare: "UDID Card Eligible",
     clinicalImpact:
-      "Produces chronic microcytic anemia, chronic fatigue, splenomegaly, and in major cases lifelong transfusion needs.",
-  },
-  {
-    id: "neutrophil",
-    number: "04",
-    name: "Immune Neutrophil",
-    scientificName: "Segmented Granulocyte Leukocyte",
-    image: "/images/cells/wbc_neutrophil.png",
-    category: "Innate Immunity",
-    shortDesc:
-      "Primary frontline phagocytic leukocyte with multi-lobed nucleus and antimicrobial granules protecting against invasive bacteremia.",
-    lifespan: "1–3 Days",
-    hemoglobin: "N/A (Immune Cell)",
-    membrane: "Amoeboid Chemotaxis",
-    clinicalImpact:
-      "Critical frontline defense preventing life-threatening bacterial sepsis in sickle warriors with functional asplenia.",
+      "Produces profound chronic anemia, bone marrow cavity expansion, splenomegaly, and secondary transfusional iron overload.",
+    href: "/diseases/thalassemia",
   },
 ];
+
+const reelScrollVariants: Variants = {
+  enter: (direction: number) => ({
+    y: direction > 0 ? 80 : -80,
+    opacity: 0,
+    scale: 0.88,
+  }),
+  center: {
+    y: 0,
+    opacity: 1,
+    scale: 1,
+    transition: {
+      y: { type: "spring", stiffness: 300, damping: 28 },
+      opacity: { duration: 0.3 },
+      scale: { duration: 0.35 },
+    },
+  },
+  exit: (direction: number) => ({
+    y: direction > 0 ? -80 : 80,
+    opacity: 0,
+    scale: 0.88,
+    transition: {
+      y: { type: "spring", stiffness: 300, damping: 28 },
+      opacity: { duration: 0.25 },
+      scale: { duration: 0.25 },
+    },
+  }),
+};
+
+const infoRevealVariants: Variants = {
+  enter: (direction: number) => ({
+    y: direction > 0 ? 18 : -18,
+    opacity: 0,
+  }),
+  center: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.35,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+  exit: (direction: number) => ({
+    y: direction > 0 ? -18 : 18,
+    opacity: 0,
+    transition: {
+      duration: 0.2,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  }),
+};
 
 export const CellExplorer: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -124,81 +149,22 @@ export const CellExplorer: React.FC = () => {
     setCurrentIndex((prev) => (prev + step + CELLS.length) % CELLS.length);
   };
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowUp") {
-        e.preventDefault();
-        handleStep(-1);
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        handleStep(1);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Vertical rolling reel / scroll animation for the card
-  const reelScrollVariants: Variants = {
-    enter: (dir: number) => ({
-      y: dir > 0 ? "110%" : "-110%",
-      opacity: 0,
-      scale: 0.88,
-    }),
-    center: {
-      y: "0%",
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.55,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-    exit: (dir: number) => ({
-      y: dir > 0 ? "-110%" : "110%",
-      opacity: 0,
-      scale: 0.88,
-      transition: {
-        duration: 0.4,
-        ease: [0.7, 0, 0.84, 0] as const,
-      },
-    }),
-  };
-
-  // Staggered reveal for right information
-  const infoRevealVariants: Variants = {
-    enter: (dir: number) => ({
-      y: dir > 0 ? 20 : -20,
-      opacity: 0,
-    }),
-    center: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.45,
-        delay: 0.08,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-    exit: {
-      opacity: 0,
-      transition: { duration: 0.2 },
-    },
-  };
-
   return (
     <section
-      id="cells"
+      id="diseases"
+      onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHoveringSection(true)}
       onMouseLeave={() => {
         setIsHoveringSection(false);
-        setIsOverInteractive(false);
+        setIsHoveringCell(false);
       }}
-      onMouseMove={handleMouseMove}
-      className={`relative min-h-screen py-20 sm:py-28 lg:py-32 bg-[#faf5f0] text-[#231618] overflow-hidden flex items-center border-t border-[#231618]/[0.08] ${
+      className={`relative w-full bg-[#faf5f0] text-[#231618] py-16 sm:py-20 lg:py-24 border-t border-[#231618]/[0.08] overflow-hidden select-none ${
         isHoveringSection && !isOverInteractive ? "md:cursor-none" : ""
       }`}
     >
+      {/* Anchor for backward compatibility with #cells */}
+      <div id="cells" className="absolute -top-20" aria-hidden="true" />
+
       {/* Custom Cursor Badge saying "EXPLORE" across the entire Explore Section */}
       <motion.div
         style={{
@@ -228,7 +194,7 @@ export const CellExplorer: React.FC = () => {
         className="absolute right-[-2%] sm:right-[1%] -top-4 sm:top-2 lg:top-4 text-[130px] sm:text-[190px] lg:text-[250px] xl:text-[280px] font-serif font-bold text-[#8a1422]/[0.05] dark:text-white/[0.03] select-none pointer-events-none leading-none z-0 tracking-tight"
         aria-hidden="true"
       >
-        CELLS
+        DISEASES
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 w-full">
@@ -254,9 +220,9 @@ export const CellExplorer: React.FC = () => {
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-[50px] font-normal text-[#231618] leading-[1.12] tracking-tight">
-            Understanding the Cells &{" "}
+            Understanding the{" "}
             <span className="italic font-normal text-[#8a1422]">
-              Hemoglobin Variants
+              Diseases & Cells
             </span>
           </h2>
         </motion.div>
@@ -278,7 +244,7 @@ export const CellExplorer: React.FC = () => {
                 onClick={() => handleStep(-1)}
                 onMouseEnter={() => setIsOverInteractive(true)}
                 onMouseLeave={() => setIsOverInteractive(false)}
-                aria-label="Previous cell (scroll up)"
+                aria-label="Previous disease cell"
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#231618]/25 bg-transparent hover:bg-[#8a1422] hover:border-[#8a1422] text-[#231618] hover:text-white transition-all duration-300 shadow-xs flex items-center justify-center cursor-pointer group active:scale-95"
               >
                 <ChevronUp className="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
@@ -288,19 +254,19 @@ export const CellExplorer: React.FC = () => {
                 onClick={() => handleStep(1)}
                 onMouseEnter={() => setIsOverInteractive(true)}
                 onMouseLeave={() => setIsOverInteractive(false)}
-                aria-label="Next cell (scroll down)"
+                aria-label="Next disease cell"
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#231618]/25 bg-transparent hover:bg-[#8a1422] hover:border-[#8a1422] text-[#231618] hover:text-white transition-all duration-300 shadow-xs flex items-center justify-center cursor-pointer group active:scale-95"
               >
                 <ChevronDown className="w-5 h-5 transition-transform duration-200 group-hover:translate-y-0.5" />
               </button>
             </div>
 
-            {/* The Floating Cell Viewport (NO background, NO card shape, vertical scrolling reel) */}
+            {/* The Floating Cell Viewport (NO background box, vertical scrolling reel) */}
             <div
               onMouseEnter={() => setIsHoveringCell(true)}
               onMouseLeave={() => setIsHoveringCell(false)}
               onClick={() => handleStep(1)}
-              className="relative w-[260px] sm:w-[320px] lg:w-[360px] h-[320px] sm:h-[380px] overflow-hidden flex items-center justify-center select-none"
+              className="relative w-[260px] sm:w-[320px] lg:w-[360px] h-[300px] sm:h-[360px] overflow-hidden flex items-center justify-center select-none cursor-pointer"
             >
               <AnimatePresence mode="popLayout" custom={direction}>
                 <motion.div
@@ -312,15 +278,15 @@ export const CellExplorer: React.FC = () => {
                   exit="exit"
                   className="w-full h-full flex flex-col items-center justify-center"
                 >
-                  {/* Floating 3D Cell with Natural Specular Shadow & Depth */}
+                  {/* Floating 3D Cell with Specular Depth */}
                   <div className="relative w-52 sm:w-64 h-52 sm:h-64 flex items-center justify-center">
                     <Image
                       src={currentCell.image}
                       alt={currentCell.name}
-                      width={420}
-                      height={420}
+                      width={400}
+                      height={400}
                       priority
-                      className="w-full h-auto max-h-full object-contain drop-shadow-[0_20px_35px_rgba(138,20,34,0.28)] pointer-events-none"
+                      className="w-full h-auto max-h-full object-contain drop-shadow-[0_20px_35px_rgba(138,20,34,0.28)] pointer-events-none transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                 </motion.div>
@@ -376,7 +342,21 @@ export const CellExplorer: React.FC = () => {
             }}
             className="flex-1 max-w-xl lg:max-w-none w-full"
           >
-            <div className="relative p-6 sm:p-8 lg:p-9 bg-transparent border border-[#8a1422]/30 rounded-[6px]">
+            <div className="relative p-6 sm:p-8 lg:p-9 bg-transparent border border-[#8a1422]/30 rounded-none shadow-xs group">
+              {/* Four Corner Crosshairs */}
+              <div className="absolute -top-1.5 -left-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none pointer-events-none">
+                +
+              </div>
+              <div className="absolute -top-1.5 -right-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none pointer-events-none">
+                +
+              </div>
+              <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none pointer-events-none">
+                +
+              </div>
+              <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none pointer-events-none">
+                +
+              </div>
+
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={currentCell.id}
@@ -390,7 +370,7 @@ export const CellExplorer: React.FC = () => {
                   {/* Eyebrow Label */}
                   <div className="flex items-center gap-2.5 mb-2.5">
                     <span className="text-xs font-mono font-semibold tracking-[0.2em] text-[#8a1422] uppercase">
-                      STAGE {currentCell.number} / 0{CELLS.length} · {currentCell.category}
+                      DISEASE {currentCell.number} / 0{CELLS.length} · {currentCell.category}
                     </span>
                   </div>
 
@@ -402,50 +382,61 @@ export const CellExplorer: React.FC = () => {
                     {currentCell.scientificName}
                   </p>
 
-                  {/* Concise 2-line Description */}
-                  <p className="text-[#5c4a47] text-sm sm:text-base leading-relaxed mb-6 font-sans font-normal max-w-lg">
-                    {currentCell.shortDesc}
+                  {/* Clear Definition / Short Description */}
+                  <p className="text-[#5c4a47] text-sm sm:text-[15px] leading-relaxed mb-6 font-sans font-normal max-w-lg">
+                    {currentCell.definition}
                   </p>
 
                   {/* Key Metrics Strip: 3 Punchy Data Points */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                    <div className="p-3 bg-transparent border border-[#8a1422]/20">
-                      <div className="flex items-center gap-1.5 text-xs text-[#8a1422] font-semibold mb-1">
-                        <Clock className="w-3.5 h-3.5 flex-shrink-0" />
-                        <span>Lifespan</span>
-                      </div>
-                      <span className="text-xs sm:text-[13px] font-bold text-[#231618] block">
-                        {currentCell.lifespan}
-                      </span>
-                    </div>
-
-                    <div className="p-3 bg-transparent border border-[#8a1422]/20">
-                      <div className="flex items-center gap-1.5 text-xs text-[#8a1422] font-semibold mb-1">
-                        <Dna className="w-3.5 h-3.5 flex-shrink-0" />
-                        <span>Hemoglobin</span>
-                      </div>
-                      <span className="text-xs sm:text-[13px] font-bold text-[#231618] block truncate">
-                        {currentCell.hemoglobin}
-                      </span>
-                    </div>
-
-                    <div className="p-3 bg-transparent border border-[#8a1422]/20">
+                    <div className="p-3 bg-transparent border border-[#8a1422]/20 rounded-none">
                       <div className="flex items-center gap-1.5 text-xs text-[#8a1422] font-semibold mb-1">
                         <Activity className="w-3.5 h-3.5 flex-shrink-0" />
-                        <span>Membrane</span>
+                        <span>Diagnosis</span>
                       </div>
-                      <span className="text-xs sm:text-[13px] font-bold text-[#231618] block truncate">
-                        {currentCell.membrane}
+                      <span className="text-xs sm:text-[12.5px] font-bold text-[#231618] block truncate">
+                        {currentCell.diagnosis}
+                      </span>
+                    </div>
+
+                    <div className="p-3 bg-transparent border border-[#8a1422]/20 rounded-none">
+                      <div className="flex items-center gap-1.5 text-xs text-[#8a1422] font-semibold mb-1">
+                        <Dna className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>Genetics</span>
+                      </div>
+                      <span className="text-xs sm:text-[12.5px] font-bold text-[#231618] block truncate">
+                        {currentCell.inheritance}
+                      </span>
+                    </div>
+
+                    <div className="p-3 bg-transparent border border-[#8a1422]/20 rounded-none">
+                      <div className="flex items-center gap-1.5 text-xs text-[#8a1422] font-semibold mb-1">
+                        <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
+                        <span>Welfare</span>
+                      </div>
+                      <span className="text-xs sm:text-[12.5px] font-bold text-[#231618] block truncate">
+                        {currentCell.welfare}
                       </span>
                     </div>
                   </div>
 
                   {/* Clinical Keynote */}
-                  <div className="border-l-2 border-[#8a1422] pl-3.5 py-1">
+                  <div className="border-l-2 border-[#8a1422] pl-3.5 py-1 mb-6">
                     <p className="text-xs sm:text-[13px] text-[#5c4a47] leading-relaxed">
                       <strong className="text-[#231618] font-bold">Clinical Key: </strong>
                       {currentCell.clinicalImpact}
                     </p>
+                  </div>
+
+                  {/* Action Link: "Read More" button */}
+                  <div>
+                    <Link
+                      href={currentCell.href}
+                      className="inline-flex items-center gap-2.5 px-6 py-2.5 bg-[#7a0f1b] hover:bg-[#520911] text-white text-xs font-semibold uppercase tracking-wider transition-all duration-200 rounded-none shadow-xs group/btn"
+                    >
+                      <span>Read More Details</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    </Link>
                   </div>
                 </motion.div>
               </AnimatePresence>

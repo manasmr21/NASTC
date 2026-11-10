@@ -193,17 +193,17 @@ header nav a {
 @keyframes ecgScan {
   0% {
     stroke-dashoffset: 360;
-    opacity: 0.2;
+    opacity: 0;
   }
-  20% {
+  15% {
     opacity: 1;
   }
-  80% {
+  85% {
     opacity: 1;
   }
   100% {
     stroke-dashoffset: -360;
-    opacity: 0.2;
+    opacity: 0;
   }
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { Activity, Heart } from "lucide-react";
 
@@ -88,22 +89,16 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 flex items-center gap-3.5 sm:gap-4 select-none"
           >
-            {/* Concentric Crimson Rings Emblem */}
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center flex-shrink-0">
-              <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
-                <circle cx="50" cy="50" r="46" stroke="#8a1422" strokeWidth="1.2" strokeOpacity="0.35" />
-                <circle cx="50" cy="50" r="39" stroke="#8a1422" strokeWidth="1.4" strokeOpacity="0.5" />
-                <circle cx="50" cy="50" r="32" stroke="#8a1422" strokeWidth="1.6" strokeOpacity="0.7" />
-                <circle cx="50" cy="50" r="25" stroke="#8a1422" strokeWidth="1.8" strokeOpacity="0.85" />
-                <circle cx="50" cy="50" r="18" fill="url(#loaderCoreMedallion)" />
-                <defs>
-                  <radialGradient id="loaderCoreMedallion" cx="45%" cy="45%" r="55%">
-                    <stop offset="0%" stopColor="#c4162a" />
-                    <stop offset="60%" stopColor="#8a1422" />
-                    <stop offset="100%" stopColor="#540812" />
-                  </radialGradient>
-                </defs>
-              </svg>
+            {/* Official NASTC Circular Logo Emblem */}
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center flex-shrink-0 select-none">
+              <Image
+                src="/images/logo.png"
+                alt="NASTC Official Logo"
+                width={56}
+                height={56}
+                className="w-full h-full object-contain rounded-full shadow-xs select-none"
+                priority
+              />
             </div>
 
             {/* Typography */}
@@ -233,28 +228,15 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           >
             {/* ECG Monitor Screen Container */}
             <div className="w-full relative h-10 flex items-center justify-center overflow-hidden">
-              {/* Ghost Grid Line */}
-              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-[#8a1422]/15" />
-
               {/* Responsive SVG EKG Waveform */}
               <svg
                 viewBox="0 0 360 40"
                 className="w-full h-full overflow-visible"
                 fill="none"
               >
-                {/* Background Faint Track */}
+                {/* Animated ECG Pulse Line (Sharp angular telemetry spikes, no curves, no background line) */}
                 <path
-                  d="M 0 20 L 90 20 Q 98 16 106 20 L 120 20 L 128 25 L 138 2 L 148 38 L 156 14 L 164 22 L 170 20 Q 182 12 194 20 L 360 20"
-                  stroke="#8a1422"
-                  strokeWidth="1.2"
-                  strokeOpacity="0.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-
-                {/* Animated Glowing ECG Pulse Line */}
-                <path
-                  d="M 0 20 L 90 20 Q 98 16 106 20 L 120 20 L 128 25 L 138 2 L 148 38 L 156 14 L 164 22 L 170 20 Q 182 12 194 20 L 360 20"
+                  d="M 0 20 L 124 20 L 130 25 L 140 2 L 150 38 L 158 14 L 164 23 L 170 20 L 360 20"
                   stroke="#b31224"
                   strokeWidth="2.2"
                   strokeLinecap="round"

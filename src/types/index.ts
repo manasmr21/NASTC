@@ -53,3 +53,46 @@ export interface ContactInfo {
   registrationNo: string;
 }
 
+export type AchievementCategory =
+  | "Screening & Diagnostics"
+  | "Awareness & Education"
+  | "Frontline Healthcare"
+  | "Community Outreach"
+  | "Patient Care & Treatment"
+  | "Research & Policy";
+
+export interface AchievementMetric {
+  label: string;
+  value: string;
+  subtext?: string;
+}
+
+export interface AchievementQuote {
+  text: string;
+  author: string;
+  role: string;
+}
+
+export interface Achievement {
+  id: string; // url-friendly slug
+  title: string;
+  tagline: string;
+  shortDesc: string;
+  fullDesc: string;
+  date: string;
+  year: string;
+  category: AchievementCategory;
+  location: string;
+  heroImage: string;
+  gallery?: string[];
+  metrics: AchievementMetric[];
+  highlights: string[];
+  challenge: string;
+  solution: string;
+  impactStory: string;
+  quote?: AchievementQuote;
+  partners?: string[];
+  featured?: boolean;
+}
+
+

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { LoadingScreen } from "@/components/LoadingScreen";
+import { useSiteLoading } from "@/context/LoadingContext";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { AboutSection } from "@/components/AboutSection";
@@ -14,24 +13,26 @@ import { Footer } from "@/components/Footer";
 import { SectionTracker } from "@/components/SectionTracker";
 
 export default function Home() {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const { isLoaded, hasLoadedOnce } = useSiteLoading();
+
+  // If the website was already loaded earlier in this window session,
+  // skip the curtain reveals and entrance delays when returning to Home.
+  const skipAnimations = hasLoadedOnce;
 
   return (
     <>
-      <LoadingScreen onComplete={() => setIsLoaded(true)} />
       <Navbar />
       <SectionTracker />
       <main className="flex-1">
-        <Hero isLoaded={isLoaded} />
-        <AboutSection />
+        <Hero isLoaded={isLoaded} skipAnimations={skipAnimations} />
+        <AboutSection skipAnimations={skipAnimations} />
         <CellExplorer />
-        <FocusSection isLoaded={isLoaded} />
+        <FocusSection isLoaded={isLoaded} skipAnimations={skipAnimations} />
         <GallerySection />
-        <MembersSection isLoaded={isLoaded} />
+        <MembersSection isLoaded={isLoaded} skipAnimations={skipAnimations} />
         <EnquirySection />
       </main>
       <Footer />
     </>
   );
 }
-

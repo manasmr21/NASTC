@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useInView } from "motion/react";
-import { MEMBERS_DATA } from "@/data/nastcData";
+import { MEMBERS_DATA } from "@/constants/members";
 
 /**
  * SkeletonCurtain: A grayish wireframe placeholder curtain that starts
@@ -60,14 +60,16 @@ const SkeletonCurtain: React.FC<{
 
 interface MembersSectionProps {
   isLoaded?: boolean;
+  skipAnimations?: boolean;
 }
 
-export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true }) => {
+export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true, skipAnimations = false }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const inViewTrigger = useInView(sectionRef, { once: true, amount: 0.15 });
 
   // Only animate when the section is in view AND the initial site loading is complete!
-  const hasRevealed = isLoaded && inViewTrigger;
+  // If returning via client navigation, immediately revealed without delay
+  const hasRevealed = isLoaded && (skipAnimations || inViewTrigger);
 
   return (
     <section
@@ -82,13 +84,14 @@ export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true 
         LEADERSHIP
       </div>
 
-      <div ref={sectionRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div ref={sectionRef} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Header with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={skipAnimations ? false : { opacity: 0, y: 25 }}
+          whileInView={skipAnimations ? undefined : { opacity: 1, y: 0 }}
+          animate={skipAnimations ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: skipAnimations ? 0 : 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 px-4"
         >
           {/* Eyebrow */}
@@ -111,8 +114,8 @@ export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true 
           </p>
         </motion.div>
 
-        {/* 3-Column Static Grid with Architectural Self-Drawing Reveal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 w-full">
+        {/* 4-Column Responsive Grid with Architectural Self-Drawing Reveal */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
           {MEMBERS_DATA.map((member, index) => {
             const cardBaseDelay = 0.08 + index * 0.12;
 
@@ -242,15 +245,15 @@ export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true 
                       </h3>
                     </SkeletonCurtain>
 
-                    {/* Primary Role Badge with Skeleton Curtain */}
+                    {/* Highlighted Designation under Name */}
                     <SkeletonCurtain
                       isActive={hasRevealed}
                       delay={cardBaseDelay + 0.24}
                       duration={0.45}
                       className="inline-block mb-3"
                     >
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#8a1422]/[0.05] border-l-2 border-[#8a1422]">
-                        <span className="text-[11px] font-mono font-bold tracking-wider text-[#8a1422] uppercase">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#7a0f1b] text-white rounded-none shadow-xs">
+                        <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase">
                           {member.role}
                         </span>
                       </div>

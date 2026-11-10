@@ -30,7 +30,11 @@ const emergeLeftVariants: Variants = {
   },
 };
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  skipAnimations?: boolean;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ skipAnimations = false }) => {
   return (
     <section
       id="about"
@@ -46,13 +50,14 @@ export const AboutSection: React.FC = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-14 items-center">
-          
+
           {/* Left Column: Architectural Cellular Artwork Collage with Smooth Reveal */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            initial={skipAnimations ? false : { opacity: 0, scale: 0.96, y: 20 }}
+            whileInView={skipAnimations ? undefined : { opacity: 1, scale: 1, y: 0 }}
+            animate={skipAnimations ? { opacity: 1, scale: 1, y: 0 } : undefined}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: skipAnimations ? 0 : 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex items-center justify-center lg:justify-start"
           >
             {/* Architectural Arch & Stepped Collage Composition */}
@@ -89,8 +94,9 @@ export const AboutSection: React.FC = () => {
 
           {/* Right Column: Editorial Typography Emerging From Left to Right */}
           <motion.div
-            initial="hidden"
-            whileInView="visible"
+            initial={skipAnimations ? "visible" : "hidden"}
+            whileInView={skipAnimations ? undefined : "visible"}
+            animate={skipAnimations ? "visible" : undefined}
             viewport={{ once: true, amount: 0.15 }}
             variants={textContainerVariants}
             className="lg:col-span-6 flex flex-col justify-center max-w-xl lg:max-w-none"
@@ -110,7 +116,7 @@ export const AboutSection: React.FC = () => {
             </motion.div>
 
             {/* Master Headline: Line-by-Line Left-to-Right Emerging Typography */}
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[52px] xl:text-[58px] font-normal text-[#231618] leading-[1.12] mb-7 tracking-tight flex flex-col items-start">
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-normal text-[#231618] leading-[1.12] mb-6 tracking-tight flex flex-col items-start">
               {/* Line 1 */}
               <motion.span variants={emergeLeftVariants} className="block">
                 A Registered Society
@@ -128,15 +134,18 @@ export const AboutSection: React.FC = () => {
               </motion.span>
             </h2>
 
-            {/* Description Paragraph Emerging From Left */}
-            <motion.p
-              variants={emergeLeftVariants}
-              className="text-[#5c4a47] text-sm sm:text-base lg:text-[16.5px] leading-relaxed font-sans font-normal max-w-xl"
-            >
-              NASTC is a registered civil society headquartered in Bhubaneswar, Odisha, committed to
-              the prevention, early detection, and holistic management of Sickle Cell Disease and
-              Thalassemia.
-            </motion.p>
+            {/* Description Paragraphs Emerging From Left */}
+            <div className="space-y-4 max-w-xl text-[#5c4a47] text-xs sm:text-sm lg:text-[14.5px] leading-relaxed font-sans font-normal">
+              <motion.p variants={emergeLeftVariants}>
+                NASTC is a registered society headquartered in Bhubaneswar, Odisha working on Sickle Cell  Disease and Thalassemia Control. Our society is committed to transform the landscape of care and prevention of these severe inherited blood disorders across affected regions.
+              </motion.p>
+              <motion.p variants={emergeLeftVariants}>
+                Recognizing the substantial physical, social, and economic challenges these diseases impose on individuals, families, and communities, our mission is to reduce this burden by integrating comprehensive medical care, robust prevention mechanisms, and extensive community empowerment into one sustainable model.
+              </motion.p>
+              <motion.p variants={emergeLeftVariants}>
+                Our vision reflects the goal of fostering healthier communities where affected individuals receive timely, effective treatment while new cases are prevented through education and early intervention. We associate to reduce the burden of sickle cell disease and thalassemia by delivering accessible, quality medical care, promoting early detection, and fostering awareness, thereby contributing to healthier communities.
+              </motion.p>
+            </div>
           </motion.div>
 
         </div>

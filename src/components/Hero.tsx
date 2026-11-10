@@ -3,15 +3,16 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Dna, FlaskConical, Layers, ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { CurtainReveal } from "./CurtainReveal";
 
 interface HeroProps {
   isLoaded?: boolean;
+  skipAnimations?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
+export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = false }) => {
   // Cursor tracking for realistic 3D cell parallax & interaction
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -67,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
   return (
     <section
       id="top"
-      className="relative min-h-screen min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#faf5f0] text-[#231618] pt-28 sm:pt-32 pb-6 lg:pb-8"
+      className="relative min-h-screen min-h-[100dvh] w-full flex flex-col justify-center overflow-hidden bg-[#faf5f0] text-[#231618] pt-24 sm:pt-28 pb-12 sm:pb-16"
     >
       {/* High-Resolution Flowing Blood-Silk Fluid Wave Background */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
@@ -367,17 +368,17 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
       {/* Hero Primary Content (Left Editorial Column) */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={skipAnimations ? false : { opacity: 0, y: 28 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: skipAnimations ? 0 : 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl lg:max-w-3xl flex flex-col justify-center"
         >
           {/* Pre-title with horizontal red accent bar */}
           <div className="flex items-center gap-2.5 mb-6">
             <motion.span
-              initial={{ width: 0 }}
+              initial={skipAnimations ? { width: "1.5rem" } : { width: 0 }}
               animate={isLoaded ? { width: "1.5rem" } : { width: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              transition={{ duration: skipAnimations ? 0 : 0.5, delay: skipAnimations ? 0 : 0.1 }}
               className="h-[2px] bg-[#8a1422] inline-block"
             />
             <span className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-[#5c4a47] uppercase">
@@ -388,21 +389,39 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
           {/* Master Headline: Only these 3 lines have the Expand & Shrink Curtain Reveal */}
           <h1 className="flex flex-col items-start mb-6">
             {/* Line 1 */}
-            <CurtainReveal isActive={isLoaded} delay={0.15} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal
+              isActive={isLoaded}
+              skipAnimation={skipAnimations}
+              delay={0.15}
+              curtainColor="#7a0f1b"
+              className="inline-block mb-1"
+            >
               <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 National Alliance for
               </span>
             </CurtainReveal>
 
             {/* Line 2 */}
-            <CurtainReveal isActive={isLoaded} delay={0.32} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal
+              isActive={isLoaded}
+              skipAnimation={skipAnimations}
+              delay={0.32}
+              curtainColor="#7a0f1b"
+              className="inline-block mb-1"
+            >
               <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 <span className="italic font-normal text-[#8a1422]">Sickle Cell</span> and
               </span>
             </CurtainReveal>
 
             {/* Line 3 */}
-            <CurtainReveal isActive={isLoaded} delay={0.48} curtainColor="#7a0f1b" className="inline-block">
+            <CurtainReveal
+              isActive={isLoaded}
+              skipAnimation={skipAnimations}
+              delay={0.48}
+              curtainColor="#7a0f1b"
+              className="inline-block"
+            >
               <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 Thalassemia Control
               </span>
@@ -412,21 +431,39 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
           {/* Subtitle paragraph: Each line has its own Expand & Shrink Curtain Reveal */}
           <div className="flex flex-col items-start mb-9 max-w-lg">
             {/* Subtitle Line 1 */}
-            <CurtainReveal isActive={isLoaded} delay={0.62} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal
+              isActive={isLoaded}
+              skipAnimation={skipAnimations}
+              delay={0.62}
+              curtainColor="#7a0f1b"
+              className="inline-block mb-1"
+            >
               <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 Working together for awareness, early detection and community
               </span>
             </CurtainReveal>
 
             {/* Subtitle Line 2 */}
-            <CurtainReveal isActive={isLoaded} delay={0.76} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal
+              isActive={isLoaded}
+              skipAnimation={skipAnimations}
+              delay={0.76}
+              curtainColor="#7a0f1b"
+              className="inline-block mb-1"
+            >
               <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 support, so no family faces sickle cell disease or thalassemia
               </span>
             </CurtainReveal>
 
             {/* Subtitle Line 3 */}
-            <CurtainReveal isActive={isLoaded} delay={0.9} curtainColor="#7a0f1b" className="inline-block">
+            <CurtainReveal
+              isActive={isLoaded}
+              skipAnimation={skipAnimations}
+              delay={0.9}
+              curtainColor="#7a0f1b"
+              className="inline-block"
+            >
               <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 unprepared.
               </span>
@@ -452,64 +489,6 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
               <span>Get in Touch</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#8a1422] -rotate-45 transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:translate-x-1" />
             </Link>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Hero Bottom Strip: Clinical Snapshot Stats */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center justify-end pt-4 border-t border-[#231618]/[0.08]"
-        >
-          {/* 3 Metric Badges Separated by Vertical Hairline Dividers */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8 lg:gap-10">
-            {/* Stat 1: Clinical Snapshot */}
-            <div className="flex items-center gap-3">
-              <Dna className="w-5 h-5 text-[#8a1422] flex-shrink-0" />
-              <div className="flex flex-col">
-                <span className="text-xs sm:text-[13px] font-bold text-[#231618] leading-tight">
-                  Clinical Snapshot
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-[#7a6b68] leading-tight">
-                  Genetics & screening
-                </span>
-              </div>
-            </div>
-
-            {/* Hairline Divider */}
-            <div className="hidden sm:block w-[1px] h-7 bg-[#231618]/15" />
-
-            {/* Stat 2: HPLC Test */}
-            <div className="flex items-center gap-3">
-              <FlaskConical className="w-5 h-5 text-[#8a1422] flex-shrink-0" />
-              <div className="flex flex-col">
-                <span className="text-xs sm:text-[13px] font-bold text-[#231618] leading-tight">
-                  HPLC Test
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-[#7a6b68] leading-tight">
-                  Gold standard
-                </span>
-              </div>
-            </div>
-
-            {/* Hairline Divider */}
-            <div className="hidden sm:block w-[1px] h-7 bg-[#231618]/15" />
-
-            {/* Stat 3: Carrier Risk */}
-            <div className="flex items-center gap-3">
-              <Layers className="w-5 h-5 text-[#8a1422] flex-shrink-0" />
-              <div className="flex flex-col">
-                <span className="text-xs sm:text-[13px] font-bold text-[#231618] leading-tight">
-                  Carrier Risk
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-[#7a6b68] leading-tight">
-                  1 in 4 probability
-                </span>
-              </div>
-            </div>
           </div>
         </motion.div>
       </div>

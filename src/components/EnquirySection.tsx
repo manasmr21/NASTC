@@ -23,6 +23,7 @@ export const EnquirySection: React.FC = () => {
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [query, setQuery] = useState("");
+  const [consent, setConsent] = useState(false);
 
   // Submission lifecycle states: "idle" | "submitting" | "success" | "error"
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -31,7 +32,7 @@ export const EnquirySection: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !mobile.trim() || !query.trim()) return;
+    if (!name.trim() || !mobile.trim() || !query.trim() || !consent) return;
 
     setStatus("submitting");
 
@@ -104,6 +105,7 @@ export const EnquirySection: React.FC = () => {
 
   const handleResetForm = () => {
     setStatus("idle");
+    setConsent(false);
   };
 
   return (
@@ -334,6 +336,24 @@ export const EnquirySection: React.FC = () => {
                             className="w-full pl-10 pr-4 py-3 bg-[#faf5f0]/60 border border-[#231618]/15 focus:border-[#8a1422] focus:bg-white text-[#231618] placeholder-[#5c4a47]/50 text-sm rounded-none outline-none resize-y transition-colors font-sans leading-relaxed disabled:opacity-60"
                           />
                         </div>
+                      </div>
+
+                      {/* Consent Checkbox */}
+                      <div className="pt-1">
+                        <label className="flex items-start gap-3 cursor-pointer select-none group">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={consent}
+                            onChange={(e) => setConsent(e.target.checked)}
+                            disabled={status === "submitting"}
+                            className="mt-0.5 w-4 h-4 rounded-none accent-[#7a0f1b] cursor-pointer"
+                          />
+                          <span className="text-xs text-[#5c4a47] group-hover:text-[#231618] transition-colors leading-snug">
+                            Consent to sharing email and phone number{" "}
+                            <span className="text-[#8a1422] font-bold">*</span>
+                          </span>
+                        </label>
                       </div>
 
                       {/* Primary Action Button */}

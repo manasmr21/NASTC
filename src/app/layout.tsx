@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { BloodCellDefs } from "@/components/BloodCellDefs";
+import { LoadingProvider } from "@/context/LoadingContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "National Alliance for Sickle Cell and Thalassemia Control" }],
   icons: {
-    icon: "/images/logo.jpg",
-    apple: "/images/logo.jpg",
+    icon: "/images/logo.png",
+    apple: "/images/logo.png",
   },
 };
 
@@ -66,16 +67,19 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} ${cormorant.variable} ${inter.className}`}
     >
       <head>
-        <link rel="icon" href="/images/logo.jpg" />
+        <link rel="icon" href="/images/logo.png" />
       </head>
       <body className="antialiased min-h-screen relative bg-white dark:bg-[#140d0f] selection:bg-[#b31224] selection:text-white dark:selection:bg-[#e11d48] dark:selection:text-[#140d0f]">
         {/* Master SVG Definitions (Shaders, Gradients & Cellular Morphologies) */}
         <BloodCellDefs />
 
-        {/* App Content */}
-        <div className="relative z-10 flex flex-col min-h-screen">
-          {children}
-        </div>
+        {/* Global Loading Screen & Initial State Provider */}
+        <LoadingProvider>
+          {/* App Content */}
+          <div className="relative z-10 flex flex-col min-h-screen">
+            {children}
+          </div>
+        </LoadingProvider>
       </body>
     </html>
   );

@@ -10,12 +10,14 @@ interface CurtainRevealProps {
   delay?: number;
   duration?: number;
   isActive?: boolean;
+  skipAnimation?: boolean;
 }
 
 /**
  * CurtainReveal: Two-phase expand-and-shrink masked reveal.
  * 1. Curtain expands from left to right across the text (width: 0% -> 100%).
  * 2. Text reveals underneath as the curtain shrinks to the right (left: 0% -> 100%, width: 100% -> 0%).
+ * If skipAnimation is true (on client route navigation), the content is immediately visible without overlay.
  */
 export const CurtainReveal: React.FC<CurtainRevealProps> = ({
   children,
@@ -24,7 +26,16 @@ export const CurtainReveal: React.FC<CurtainRevealProps> = ({
   delay = 0.1,
   duration = 0.9,
   isActive = true,
+  skipAnimation = false,
 }) => {
+  if (skipAnimation) {
+    return (
+      <div className={`relative overflow-hidden ${className}`}>
+        <div className="w-full h-full opacity-100">{children}</div>
+      </div>
+    );
+  }
+
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {/* Content to uncover */}
