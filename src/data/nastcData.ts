@@ -17,27 +17,31 @@ export const CONTACT_DATA: ContactInfo = {
 
 export const MEMBERS_DATA: Member[] = [
   {
-    role: "Joint Secretary",
-    name: "Dr. B. K. Mohapatra",
-    note: "Leading community mobilization and clinical outreach programs.",
+    name: "Dr. Arpita Priyadarshini",
+    role: "President of NASTC",
+    credentials: [
+      "Professor, Dept. of Physiology",
+      "DRIEMS Institute of Medical Sciences",
+    ],
     photo: "",
   },
   {
-    role: "Executive Member",
-    name: "Dr. S. R. Jena",
-    note: "Public health screening and diagnostic coordination.",
+    name: "Dr. Dinabandhu Sahoo",
+    role: "Former Team Leader, OSHSRC",
+    credentials: [
+      "National Health Mission",
+      "Odisha",
+    ],
     photo: "",
   },
   {
-    role: "Community Coordinator",
-    name: "P. K. Sahoo",
-    note: "Youth awareness campaigns in colleges and universities.",
-    photo: "",
-  },
-  {
-    role: "Patient Advocacy Lead",
-    name: "A. Nayak",
-    note: "Family counseling and patient support network.",
+    name: "Dr. R. K. Jena",
+    role: "BMT Physician",
+    credentials: [
+      "Former Professor & Head",
+      "Dept. of Clinical Hematology",
+      "S.C.B. Medical College & Hospital, Cuttack",
+    ],
     photo: "",
   },
 ];

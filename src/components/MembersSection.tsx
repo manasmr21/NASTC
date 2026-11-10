@@ -1,191 +1,290 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import { User, ArrowLeft, ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { MEMBERS_DATA } from "@/data/nastcData";
 
-export const MembersSection: React.FC = () => {
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+/**
+ * SkeletonCurtain: A grayish wireframe placeholder curtain that starts
+ * covering the element (like a skeleton loader), then smoothly wipes and shrinks
+ * away to reveal the finished typography/content underneath.
+ */
+const SkeletonCurtain: React.FC<{
+  children: React.ReactNode;
+  delay?: number;
+  duration?: number;
+  className?: string;
+  isActive?: boolean;
+}> = ({
+  children,
+  delay = 0.1,
+  duration = 0.52,
+  className = "",
+  isActive = true,
+}) => {
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      {/* Actual Content underneath */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={isActive ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.05, delay: delay + duration * 0.42 }}
+        className="w-full h-full"
+      >
+        {children}
+      </motion.div>
 
-  const scrollToIndex = (index: number) => {
-    const container = carouselRef.current;
-    if (!container) return;
-    const cards = container.children;
-    if (cards && cards[index]) {
-      const targetCard = cards[index] as HTMLElement;
-      const firstCard = cards[0] as HTMLElement;
-      const baseOffset = firstCard ? firstCard.offsetLeft : 0;
-      const targetLeft = targetCard.offsetLeft - baseOffset;
-      container.scrollTo({
-        left: targetLeft,
-        behavior: "smooth",
-      });
-      setCurrentIndex(index);
-    }
-  };
+      {/* Gray-ish Skeleton Curtain Overlay */}
+      <motion.div
+        initial={{ left: "0%", width: "100%" }}
+        animate={
+          isActive
+            ? {
+                left: ["0%", "0%", "100%"],
+                width: ["100%", "100%", "0%"],
+              }
+            : { left: "0%", width: "100%" }
+        }
+        transition={{
+          duration,
+          times: [0, 0.42, 1],
+          ease: [0.65, 0, 0.35, 1],
+          delay,
+        }}
+        className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-r from-[#ded6cf] via-[#e8e2dc] to-[#ded6cf]"
+      />
+    </div>
+  );
+};
 
-  const handlePrev = () => {
-    const prev = currentIndex > 0 ? currentIndex - 1 : MEMBERS_DATA.length - 1;
-    scrollToIndex(prev);
-  };
+interface MembersSectionProps {
+  isLoaded?: boolean;
+}
 
-  const handleNext = () => {
-    const next = currentIndex < MEMBERS_DATA.length - 1 ? currentIndex + 1 : 0;
-    scrollToIndex(next);
-  };
+export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true }) => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const inViewTrigger = useInView(sectionRef, { once: true, amount: 0.15 });
 
-  // Sync index when user scrolls manually via touch/trackpad
-  const handleScroll = () => {
-    const container = carouselRef.current;
-    if (!container) return;
-    const scrollLeft = container.scrollLeft;
-    const cards = container.children;
-    if (!cards.length) return;
-    const firstCard = cards[0] as HTMLElement;
-    const baseOffset = firstCard ? firstCard.offsetLeft : 0;
-
-    let closest = 0;
-    let minDiff = Infinity;
-    for (let i = 0; i < cards.length; i++) {
-      const card = cards[i] as HTMLElement;
-      const cardLeft = card.offsetLeft - baseOffset;
-      const diff = Math.abs(cardLeft - scrollLeft);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closest = i;
-      }
-    }
-    setCurrentIndex(closest);
-  };
+  // Only animate when the section is in view AND the initial site loading is complete!
+  const hasRevealed = isLoaded && inViewTrigger;
 
   return (
     <section
       id="members"
-      className="relative w-full bg-[#faf5f0] text-[#231618] py-14 sm:py-18 lg:py-20 overflow-hidden select-none"
+      className="relative w-full bg-[#faf5f0] text-[#231618] py-16 sm:py-20 lg:py-24 overflow-hidden select-none border-t border-[#231618]/[0.08]"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        {/* Section Tag at Top-Left Corner with Scroll Reveal */}
+      {/* Background Watermark Typography */}
+      <div
+        className="absolute right-[-2%] sm:right-[1%] -top-4 sm:top-2 lg:top-4 text-[120px] sm:text-[160px] lg:text-[220px] font-serif font-bold text-[#8a1422]/[0.04] dark:text-white/[0.03] select-none pointer-events-none leading-none z-0 tracking-tight"
+        aria-hidden="true"
+      >
+        LEADERSHIP
+      </div>
+
+      <div ref={sectionRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {/* Section Header with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-3 mb-6 sm:mb-8"
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 px-4"
         >
-          <motion.span
-            initial={{ width: 0 }}
-            whileInView={{ width: "2rem" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="h-[2px] bg-[#8a1422] inline-block"
-          />
-          <span className="text-[11px] font-sans font-semibold tracking-[0.28em] text-[#8a1422] uppercase">
-            EXECUTIVE LEADERSHIP
-          </span>
+          {/* Eyebrow */}
+          <div className="inline-flex items-center justify-center gap-3 mb-3 select-none">
+            <span className="w-8 h-[1.5px] bg-[#8a1422]/40" />
+            <span className="text-xs sm:text-[12.5px] font-semibold tracking-[0.25em] text-[#8a1422] uppercase font-sans">
+              EXECUTIVE LEADERSHIP
+            </span>
+            <span className="w-8 h-[1.5px] bg-[#8a1422]/40" />
+          </div>
+
+          {/* Main Title */}
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-[#231618] leading-[1.15] tracking-tight mb-3">
+            Our <span className="italic font-normal text-[#8a1422]">Members</span>
+          </h2>
+
+          {/* Subtitle */}
+          <p className="text-xs sm:text-sm text-[#5c4a47] max-w-lg mx-auto leading-relaxed font-sans font-normal">
+            The dedicated clinicians, public health leaders, and advisors steering NASTC forward.
+          </p>
         </motion.div>
 
-        {/* 2-Column: Left Editorial Intro + Right Wide-Card Carousel */}
-        <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
-          {/* Left Column: Heading, Subtitle & Carousel Navigation Buttons with Scroll Reveal */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[280px] xl:w-[310px] flex-shrink-0 flex flex-col justify-between"
-          >
-            <div>
-              {/* Refined Cormorant Garamond / Display title */}
-              <h2 className="font-display text-4xl sm:text-5xl font-light text-[#231618] tracking-tight leading-[1.08] mb-3">
-                Our<br />
-                <span className="italic font-normal text-[#8a1422]">Members</span>
-              </h2>
+        {/* 3-Column Static Grid with Architectural Self-Drawing Reveal */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 w-full">
+          {MEMBERS_DATA.map((member, index) => {
+            const cardBaseDelay = 0.08 + index * 0.12;
 
-              {/* Subtitle paragraph */}
-              <p className="text-[#5c4a47] font-sans text-sm sm:text-[15px] leading-relaxed max-w-xs font-normal">
-                The dedicated clinicians, social workers, and organizers steering NASTC forward.
-              </p>
-            </div>
+            const initials = member.name
+              .replace(/^Dr\.\s*/i, "")
+              .split(/\s+/)
+              .map((part) => part[0])
+              .join("")
+              .toUpperCase();
 
-            {/* Circular Carousel Navigation Arrow Buttons */}
-            <div className="flex items-center gap-3 mt-6 sm:mt-8">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous member"
-                className="w-11 h-11 rounded-full border border-[#8a1422]/60 text-[#8a1422] hover:bg-[#8a1422] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 shadow-xs select-none"
+            return (
+              <div
+                key={index}
+                className="relative rounded-none bg-[#fcf9f5] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_32px_rgba(138,20,34,0.08)] group h-full"
               >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
+                {/* Architectural Frame: Self-Drawing Border Lines */}
+                {/* Top Line (draws left to right) */}
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={hasRevealed ? { scaleX: 1 } : { scaleX: 0 }}
+                  style={{ originX: 0 }}
+                  transition={{ duration: 0.45, delay: cardBaseDelay, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-0 left-0 right-0 h-[1.5px] bg-[#8a1422]/35 pointer-events-none"
+                />
+                {/* Bottom Line (draws right to left) */}
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={hasRevealed ? { scaleX: 1 } : { scaleX: 0 }}
+                  style={{ originX: 1 }}
+                  transition={{ duration: 0.45, delay: cardBaseDelay + 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#8a1422]/35 pointer-events-none"
+                />
+                {/* Left Line (draws bottom to top) */}
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  animate={hasRevealed ? { scaleY: 1 } : { scaleY: 0 }}
+                  style={{ originY: 1 }}
+                  transition={{ duration: 0.4, delay: cardBaseDelay + 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-0 bottom-0 left-0 w-[1.5px] bg-[#8a1422]/35 pointer-events-none"
+                />
+                {/* Right Line (draws top to bottom) */}
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  animate={hasRevealed ? { scaleY: 1 } : { scaleY: 0 }}
+                  style={{ originY: 0 }}
+                  transition={{ duration: 0.4, delay: cardBaseDelay + 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-0 bottom-0 right-0 w-[1.5px] bg-[#8a1422]/35 pointer-events-none"
+                />
 
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next member"
-                className="w-11 h-11 rounded-full border border-[#8a1422]/60 text-[#8a1422] hover:bg-[#8a1422] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 shadow-xs select-none"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Wide & Transparent Theme-Bordered Carousel Track with Slide-In Reveal */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 w-full min-w-0 overflow-hidden"
-          >
-            <div
-              ref={carouselRef}
-              onScroll={handleScroll}
-              className="relative flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 pt-1 px-1 scrollbar-none"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {MEMBERS_DATA.map((member, index) => (
-                <div
-                  key={index}
-                  className="snap-start w-[290px] sm:w-[325px] lg:w-[345px] flex-shrink-0 group rounded-none bg-transparent border border-[#8a1422]/35 hover:border-[#8a1422] p-3.5 sm:p-4 pb-5 sm:pb-5.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(138,20,34,0.08)]"
+                {/* Four Scientific Corner Crosshairs */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={hasRevealed ? { opacity: 1 } : { opacity: 0 }}
+                  transition={{ duration: 0.3, delay: cardBaseDelay + 0.2 }}
+                  className="absolute -top-1.5 -left-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none select-none pointer-events-none"
                 >
-                  {/* Photo Frame (0px border radius, transparent background, theme colored border) */}
-                  <div className="relative w-full h-[175px] sm:h-[195px] rounded-none overflow-hidden bg-transparent border border-[#8a1422]/20 group-hover:border-[#8a1422]/40 transition-colors duration-300 flex items-center justify-center mb-3.5 select-none">
-                    {member.photo ? (
-                      <Image
-                        src={member.photo}
-                        alt={member.name}
-                        fill
-                        sizes="(max-width: 640px) 290px, 345px"
-                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center text-[#8a1422]/45 gap-1.5 p-3 text-center">
-                        <User className="w-10 h-10 stroke-[1.1] text-[#8a1422]/50 group-hover:scale-110 transition-transform duration-300" />
-                        <span className="text-[10px] tracking-[0.2em] uppercase font-sans text-[#5c4a47]/70 font-medium">
-                          Executive Portrait
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                  +
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={hasRevealed ? { opacity: 1 } : { opacity: 0 }}
+                  transition={{ duration: 0.3, delay: cardBaseDelay + 0.2 }}
+                  className="absolute -top-1.5 -right-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none select-none pointer-events-none"
+                >
+                  +
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={hasRevealed ? { opacity: 1 } : { opacity: 0 }}
+                  transition={{ duration: 0.3, delay: cardBaseDelay + 0.2 }}
+                  className="absolute -bottom-1.5 -left-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none select-none pointer-events-none"
+                >
+                  +
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={hasRevealed ? { opacity: 1 } : { opacity: 0 }}
+                  transition={{ duration: 0.3, delay: cardBaseDelay + 0.2 }}
+                  className="absolute -bottom-1.5 -right-1.5 w-3 h-3 text-[#8a1422]/60 font-mono text-[10px] leading-none select-none pointer-events-none"
+                >
+                  +
+                </motion.div>
+
+                <div>
+                  {/* Photo Frame with Skeleton Curtain Reveal */}
+                  <SkeletonCurtain
+                    isActive={hasRevealed}
+                    delay={cardBaseDelay + 0.12}
+                    duration={0.52}
+                    className="w-full mb-5"
+                  >
+                    <div className="relative w-full h-[180px] sm:h-[200px] rounded-none overflow-hidden bg-[#faf5f0] border border-[#8a1422]/20 group-hover:border-[#8a1422]/40 transition-colors duration-300 flex items-center justify-center select-none">
+                      {member.photo ? (
+                        <Image
+                          src={member.photo}
+                          alt={member.name}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center text-[#8a1422]/60 gap-2.5 p-4 text-center">
+                          <div className="w-14 h-14 rounded-none border border-[#8a1422]/35 flex items-center justify-center bg-[#8a1422]/[0.04]">
+                            <span className="font-serif font-bold text-lg text-[#8a1422] tracking-wider">
+                              {initials || "DR"}
+                            </span>
+                          </div>
+                          <span className="text-[10px] tracking-[0.22em] uppercase font-mono text-[#5c4a47]/75 font-semibold">
+                            Portrait to be added
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </SkeletonCurtain>
 
                   {/* Member Meta Info */}
-                  <div className="px-0.5 flex flex-col items-start">
-                    <h3 className="font-display text-xl sm:text-[22px] font-medium text-[#231618] leading-tight mb-1 tracking-tight">
-                      {member.name}
-                    </h3>
-                    <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] text-[#8a1422] uppercase font-sans leading-tight mb-2.5">
-                      {member.role}
-                    </span>
-                    {/* Delicate Theme Red Accent Line */}
-                    <span className="w-8 h-[1.5px] bg-[#8a1422] inline-block" />
+                  <div className="flex flex-col items-start">
+                    {/* Name with Skeleton Curtain */}
+                    <SkeletonCurtain
+                      isActive={hasRevealed}
+                      delay={cardBaseDelay + 0.18}
+                      duration={0.48}
+                      className="block mb-2"
+                    >
+                      <h3 className="font-serif text-xl sm:text-[22px] font-semibold text-[#231618] leading-tight tracking-tight py-0.5">
+                        {member.name}
+                      </h3>
+                    </SkeletonCurtain>
+
+                    {/* Primary Role Badge with Skeleton Curtain */}
+                    <SkeletonCurtain
+                      isActive={hasRevealed}
+                      delay={cardBaseDelay + 0.24}
+                      duration={0.45}
+                      className="inline-block mb-3"
+                    >
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#8a1422]/[0.05] border-l-2 border-[#8a1422]">
+                        <span className="text-[11px] font-mono font-bold tracking-wider text-[#8a1422] uppercase">
+                          {member.role}
+                        </span>
+                      </div>
+                    </SkeletonCurtain>
+
+                    {/* Thin Separator */}
+                    <div className="w-full h-[1px] bg-[#8a1422]/15 my-2" />
+
+                    {/* Institutional Affiliations & Credentials with Skeleton Curtain */}
+                    {member.credentials && member.credentials.length > 0 && (
+                      <SkeletonCurtain
+                        isActive={hasRevealed}
+                        delay={cardBaseDelay + 0.3}
+                        duration={0.5}
+                        className="w-full mt-1.5"
+                      >
+                        <div className="flex flex-col gap-2 w-full py-0.5">
+                          {member.credentials.map((cred, cIdx) => (
+                            <div
+                              key={cIdx}
+                              className="flex items-start gap-2 text-xs sm:text-[13px] text-[#5c4a47]"
+                            >
+                              <span className="w-1.5 h-1.5 bg-[#8a1422]/70 mt-1.5 flex-shrink-0" />
+                              <span className="font-sans leading-relaxed">{cred}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </SkeletonCurtain>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-          </motion.div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

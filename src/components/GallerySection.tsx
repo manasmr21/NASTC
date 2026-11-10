@@ -168,7 +168,7 @@ const InfiniteMarqueeRow: React.FC<GalleryRowProps> = ({
       {images.map((item, idx) => (
         <div
           key={`${keyPrefix}-${idx}`}
-          className="relative h-full w-auto flex-shrink-0 rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#e8ded3]/40 shadow-xs hover:shadow-md transition-shadow duration-300 group"
+          className="relative h-full w-auto flex-shrink-0 rounded-none overflow-hidden bg-[#e8ded3]/40 shadow-xs hover:shadow-md transition-shadow duration-300 group"
         >
           <Image
             src={item.src}
@@ -178,7 +178,7 @@ const InfiniteMarqueeRow: React.FC<GalleryRowProps> = ({
             sizes="(max-width: 640px) 240px, 380px"
             className="h-full w-auto object-cover group-hover:scale-105 transition-transform duration-500 ease-out select-none pointer-events-none"
           />
-          <div className="absolute inset-0 rounded-[12px] sm:rounded-[16px] border border-black/[0.04] pointer-events-none" />
+          <div className="absolute inset-0 rounded-none border border-black/[0.04] pointer-events-none" />
         </div>
       ))}
     </div>

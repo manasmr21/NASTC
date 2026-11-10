@@ -7,7 +7,11 @@ import { Dna, FlaskConical, Layers, ArrowDown, ArrowRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { CurtainReveal } from "./CurtainReveal";
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  isLoaded?: boolean;
+}
+
+export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
   // Cursor tracking for realistic 3D cell parallax & interaction
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -364,7 +368,7 @@ export const Hero: React.FC = () => {
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl lg:max-w-3xl flex flex-col justify-center"
         >
@@ -372,7 +376,7 @@ export const Hero: React.FC = () => {
           <div className="flex items-center gap-2.5 mb-6">
             <motion.span
               initial={{ width: 0 }}
-              animate={{ width: "1.5rem" }}
+              animate={isLoaded ? { width: "1.5rem" } : { width: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="h-[2px] bg-[#8a1422] inline-block"
             />
@@ -384,21 +388,21 @@ export const Hero: React.FC = () => {
           {/* Master Headline: Only these 3 lines have the Expand & Shrink Curtain Reveal */}
           <h1 className="flex flex-col items-start mb-6">
             {/* Line 1 */}
-            <CurtainReveal delay={0.15} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal isActive={isLoaded} delay={0.15} curtainColor="#7a0f1b" className="inline-block mb-1">
               <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 National Alliance for
               </span>
             </CurtainReveal>
 
             {/* Line 2 */}
-            <CurtainReveal delay={0.32} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal isActive={isLoaded} delay={0.32} curtainColor="#7a0f1b" className="inline-block mb-1">
               <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 <span className="italic font-normal text-[#8a1422]">Sickle Cell</span> and
               </span>
             </CurtainReveal>
 
             {/* Line 3 */}
-            <CurtainReveal delay={0.48} curtainColor="#7a0f1b" className="inline-block">
+            <CurtainReveal isActive={isLoaded} delay={0.48} curtainColor="#7a0f1b" className="inline-block">
               <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 Thalassemia Control
               </span>
@@ -408,21 +412,21 @@ export const Hero: React.FC = () => {
           {/* Subtitle paragraph: Each line has its own Expand & Shrink Curtain Reveal */}
           <div className="flex flex-col items-start mb-9 max-w-lg">
             {/* Subtitle Line 1 */}
-            <CurtainReveal delay={0.62} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal isActive={isLoaded} delay={0.62} curtainColor="#7a0f1b" className="inline-block mb-1">
               <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 Working together for awareness, early detection and community
               </span>
             </CurtainReveal>
 
             {/* Subtitle Line 2 */}
-            <CurtainReveal delay={0.76} curtainColor="#7a0f1b" className="inline-block mb-1">
+            <CurtainReveal isActive={isLoaded} delay={0.76} curtainColor="#7a0f1b" className="inline-block mb-1">
               <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 support, so no family faces sickle cell disease or thalassemia
               </span>
             </CurtainReveal>
 
             {/* Subtitle Line 3 */}
-            <CurtainReveal delay={0.9} curtainColor="#7a0f1b" className="inline-block">
+            <CurtainReveal isActive={isLoaded} delay={0.9} curtainColor="#7a0f1b" className="inline-block">
               <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 unprepared.
               </span>

@@ -9,6 +9,7 @@ interface CurtainRevealProps {
   curtainColor?: string;
   delay?: number;
   duration?: number;
+  isActive?: boolean;
 }
 
 /**
@@ -22,13 +23,14 @@ export const CurtainReveal: React.FC<CurtainRevealProps> = ({
   curtainColor = "#7a0f1b",
   delay = 0.1,
   duration = 0.9,
+  isActive = true,
 }) => {
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {/* Content to uncover */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={isActive ? { opacity: 1 } : { opacity: 0 }}
         transition={{
           duration: 0.05,
           delay: delay + duration * 0.45,
@@ -41,10 +43,14 @@ export const CurtainReveal: React.FC<CurtainRevealProps> = ({
       {/* Masking Curtain Overlay Div: Expands left-to-right, then shrinks left-to-right */}
       <motion.div
         initial={{ left: "0%", width: "0%" }}
-        animate={{
-          left: ["0%", "0%", "100%"],
-          width: ["0%", "100%", "0%"],
-        }}
+        animate={
+          isActive
+            ? {
+                left: ["0%", "0%", "100%"],
+                width: ["0%", "100%", "0%"],
+              }
+            : { left: "0%", width: "0%" }
+        }
         transition={{
           duration,
           times: [0, 0.45, 1],

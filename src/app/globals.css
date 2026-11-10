@@ -170,3 +170,78 @@ header nav a {
     animation: none !important;
   }
 }
+
+/* Blood wave and loading screen animations */
+@keyframes waveFlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-240px);
+  }
+}
+
+@keyframes waveReverse {
+  0% {
+    transform: translateX(-240px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ecgScan {
+  0% {
+    stroke-dashoffset: 360;
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -360;
+    opacity: 0.2;
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.28);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.2);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+.animate-wave-flow {
+  animation: waveFlow 2.8s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-reverse {
+  animation: waveReverse 3.8s linear infinite;
+  will-change: transform;
+}
+
+.animate-ecg-trace {
+  stroke-dasharray: 120 240;
+  animation: ecgScan 1.6s ease-in-out infinite;
+  will-change: stroke-dashoffset;
+}
+
+.animate-heartbeat {
+  animation: heartBeat 1.2s ease-in-out infinite;
+  transform-origin: center center;
+}

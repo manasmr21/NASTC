@@ -1,7 +1,8 @@
 export interface Member {
   name: string;
   role: string;
-  note: string;
+  credentials?: string[];
+  note?: string;
   photo?: string;
 }
 
