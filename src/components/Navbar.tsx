@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "motion/react";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
+import { JOIN_ALLIANCE_FORM_URL } from "@/constants/contact";
 
 interface NavLinkItem {
   href: string;
@@ -14,6 +16,7 @@ interface NavLinkItem {
 }
 
 const NAV_LINKS: NavLinkItem[] = [
+  { href: "/", label: "Home", isRoute: true },
   { href: "#about", label: "About" },
   { href: "#diseases", label: "Diseases" },
   { href: "#focus", label: "Our Focus" },
@@ -142,6 +145,18 @@ export const Navbar: React.FC = () => {
     setMenuOpen(false);
     document.body.style.overflow = "";
 
+    if (href === "/" || href === "#top") {
+      if (isHomePage) {
+        if (window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        router.push("/");
+      }
+      return;
+    }
+
     if (isRoute || href.startsWith("/")) {
       router.push(href);
       return;
@@ -242,37 +257,38 @@ export const Navbar: React.FC = () => {
               : "bg-transparent border-0 border-transparent shadow-none py-5"
           }`}
       >
-        <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-16 flex items-center justify-between gap-3 sm:gap-4">
           {/* Logo & Brand Title */}
           <Link
             href={isHomePage ? "#top" : "/"}
             onClick={(e) => handleNavClick(e, isHomePage ? "top" : "/", !isHomePage)}
-            className="group flex items-center gap-3.5 sm:gap-4 no-underline flex-shrink-0 select-none"
+            className="group flex items-center gap-2.5 sm:gap-4 no-underline flex-shrink-0 select-none min-w-0"
           >
-            <NastcEmblem className="w-11 h-11 sm:w-12 sm:h-12" />
-            <div className="flex flex-col">
-              <span className="font-serif font-bold text-xl sm:text-2xl tracking-wider text-[#231618] leading-none mb-1 group-hover:text-[#8a1422] transition-colors">
+            <NastcEmblem className="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12" />
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif font-bold text-lg sm:text-2xl tracking-wider text-[#231618] leading-none mb-0.5 sm:mb-1 group-hover:text-[#8a1422] transition-colors">
                 NASTC
               </span>
-              <span className="text-[11px] sm:text-xs text-[#5c4a47] leading-tight font-medium tracking-tight group-hover:text-[#231618] transition-colors max-w-[240px] sm:max-w-none">
+              <span className="text-[10px] sm:text-xs text-[#5c4a47] leading-tight font-medium tracking-tight group-hover:text-[#231618] transition-colors truncate max-w-[150px] xs:max-w-[240px] sm:max-w-none">
                 National Alliance for Sickle Cell and Thalassemia Control
               </span>
             </div>
           </Link>
 
           {/* Right Action Area: Contact + Collapsible Menu Toggle */}
-          <div className="flex items-center gap-3 sm:gap-5">
-            {/* Join Alliance Button: 0 border-radius, turns white on hover */}
-            <Link
-              href={isHomePage ? "#contact" : "/#contact"}
-              onClick={(e) => handleNavClick(e, isHomePage ? "contact" : "/#contact")}
-              className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 shadow-sm active:scale-[0.98]"
+          <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+            {/* Join Alliance Button: visible on sm+ screens */}
+            <a
+              href={JOIN_ALLIANCE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 shadow-sm active:scale-[0.98]"
             >
               <span>Join Alliance</span>
               <ArrowRight className="w-3.5 h-3.5 -rotate-45 transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:translate-x-1" />
-            </Link>
+            </a>
 
-            {/* Menu Toggle Button (2 bars: one bigger, one smaller, highly visible with subtle hover animation) */}
+            {/* Menu Toggle Button */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -307,44 +323,66 @@ export const Navbar: React.FC = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 z-40 w-full h-[100dvh] min-h-screen bg-[#faf5f0] text-[#231618] pt-28 pb-12 flex flex-col justify-center items-center overflow-y-auto"
+            className="fixed inset-0 z-40 w-full h-[100dvh] bg-[#faf5f0] text-[#231618] pt-[76px] sm:pt-[90px] pb-12 sm:pb-14 flex flex-col justify-start md:justify-center items-center overflow-y-auto overscroll-contain"
           >
             {/* Centered Navigation Links Grid */}
-            <div className="w-full max-w-4xl px-6 sm:px-10 mx-auto my-auto">
+            <div className="w-full max-w-4xl px-5 sm:px-10 mx-auto my-0 md:my-auto py-2 sm:py-4">
               <motion.div
                 variants={navListVariants}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                className="grid grid-cols-1 md:grid-cols-2 gap-x-12 sm:gap-x-16 gap-y-3 sm:gap-y-4"
+                className="grid grid-cols-1 md:grid-cols-2 gap-x-10 sm:gap-x-16 gap-y-1 sm:gap-y-3"
               >
                 {NAV_LINKS.map((link, idx) => {
                   const isActive = link.isRoute
-                    ? pathname?.startsWith(link.href)
+                    ? link.href === "/"
+                      ? isHomePage && (!activeSection || activeSection === "top")
+                      : pathname?.startsWith(link.href)
                     : isHomePage && activeSection === link.href.substring(1);
                   return (
                     <motion.div key={link.href} variants={navItemVariants}>
                       <Link
                         href={link.href}
                         onClick={(e) => handleNavClick(e, link.href, link.isRoute)}
-                        className={`group flex items-baseline justify-between py-3.5 sm:py-4 border-b transition-all duration-200 ${isActive
+                        className={`group flex items-baseline justify-between py-2 sm:py-3.5 border-b transition-all duration-200 ${isActive
                             ? "border-[#8a1422] text-[#8a1422]"
                             : "border-[#231618]/12 text-[#231618] hover:border-[#8a1422] hover:text-[#8a1422]"
                           }`}
                       >
-                        <div className="flex items-baseline gap-4 sm:gap-6">
-                          <span className="text-xs sm:text-sm font-mono text-[#a89694] group-hover:text-[#8a1422] transition-colors">
-                            0{idx + 1}
+                        <div className="flex items-baseline gap-3 sm:gap-6">
+                          <span className="text-[11px] sm:text-sm font-mono text-[#a89694] group-hover:text-[#8a1422] transition-colors">
+                            {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <span className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight group-hover:translate-x-2 transition-transform duration-200">
+                          <span className="font-serif text-lg xs:text-xl sm:text-3xl lg:text-4xl font-normal tracking-tight group-hover:translate-x-2 transition-transform duration-200">
                             {link.label}
                           </span>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-[#a89694] group-hover:text-[#8a1422] group-hover:translate-x-1.5 transition-all" />
+                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#a89694] group-hover:text-[#8a1422] group-hover:translate-x-1.5 transition-all" />
                       </Link>
                     </motion.div>
                   );
                 })}
+              </motion.div>
+
+              {/* Mobile Direct Action Buttons inside menu */}
+              <motion.div
+                variants={navItemVariants}
+                className="mt-6 pt-4 border-t border-[#231618]/10 flex sm:hidden flex-col gap-2.5 w-full"
+              >
+                <a
+                  href={JOIN_ALLIANCE_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    document.body.style.overflow = "";
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 font-semibold text-xs tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] rounded-none shadow-xs active:scale-95"
+                >
+                  <span>Join Alliance</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </motion.div>
             </div>
           </motion.div>

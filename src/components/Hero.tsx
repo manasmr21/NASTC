@@ -6,13 +6,14 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { CurtainReveal } from "./CurtainReveal";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 interface HeroProps {
   isLoaded?: boolean;
   skipAnimations?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = false }) => {
+export const Hero: React.FC<HeroProps> = ({ isLoaded = true }) => {
   // Cursor tracking for realistic 3D cell parallax & interaction
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -115,7 +116,7 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
         {/* Center Large Biconcave Erythrocyte - Multi-Layer Motion (Cursor Parallax + Organic Float + Reactive Hover) */}
         <motion.div
           style={{ x: rbcX, y: rbcY }}
-          className="absolute right-[14%] sm:right-[19%] lg:right-[23%] top-[33%] sm:top-[32%] w-[160px] sm:w-[220px] lg:w-[270px] z-20 pointer-events-auto cursor-pointer"
+          className="absolute right-[6%] sm:right-[19%] lg:right-[23%] top-[38%] sm:top-[32%] w-[110px] xs:w-[150px] sm:w-[220px] lg:w-[270px] z-20 pointer-events-none lg:pointer-events-auto cursor-pointer"
         >
           <motion.div
             animate={{
@@ -153,7 +154,7 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
         {/* Right Iconic Sickle Cell Arch - Multi-Layer Motion */}
         <motion.div
           style={{ x: sickleX, y: sickleY }}
-          className="absolute right-[1.5%] sm:right-[3.5%] lg:right-[6%] top-[14%] sm:top-[13%] w-[115px] sm:w-[155px] lg:w-[195px] z-20 pointer-events-auto cursor-pointer"
+          className="absolute right-[2%] sm:right-[3.5%] lg:right-[6%] top-[12%] sm:top-[13%] w-[80px] xs:w-[110px] sm:w-[155px] lg:w-[195px] z-20 pointer-events-none lg:pointer-events-auto cursor-pointer"
         >
           <motion.div
             animate={{
@@ -193,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
         {/* Textured Spherical White Blood Cell (Neutrophil) - Multi-Layer Motion */}
         <motion.div
           style={{ x: wbcNeutrophilX, y: wbcNeutrophilY }}
-          className="absolute right-[11%] sm:right-[15%] lg:right-[18%] top-[51%] sm:top-[50%] w-[115px] sm:w-[150px] lg:w-[180px] z-20 pointer-events-auto cursor-pointer"
+          className="absolute right-[8%] sm:right-[15%] lg:right-[18%] top-[56%] sm:top-[50%] w-[75px] xs:w-[105px] sm:w-[150px] lg:w-[180px] z-20 pointer-events-none lg:pointer-events-auto cursor-pointer"
         >
           <motion.div
             animate={{
@@ -232,7 +233,7 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
         {/* Top-Right Secondary White Blood Cell (Lymphocyte) - Multi-Layer Motion */}
         <motion.div
           style={{ x: wbcLymphocyteX, y: wbcLymphocyteY }}
-          className="absolute right-[11%] sm:right-[13%] lg:right-[14%] top-[8%] sm:top-[8%] w-[55px] sm:w-[75px] lg:w-[90px] z-10 pointer-events-auto cursor-pointer"
+          className="absolute right-[6%] sm:right-[13%] lg:right-[14%] top-[8%] sm:top-[8%] w-[42px] xs:w-[55px] sm:w-[75px] lg:w-[90px] z-10 pointer-events-none lg:pointer-events-auto cursor-pointer"
         >
           <motion.div
             animate={{
@@ -368,17 +369,17 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
       {/* Hero Primary Content (Left Editorial Column) */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
         <motion.div
-          initial={skipAnimations ? false : { opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-          transition={{ duration: skipAnimations ? 0 : 0.85, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl lg:max-w-3xl flex flex-col justify-center"
         >
           {/* Pre-title with horizontal red accent bar */}
           <div className="flex items-center gap-2.5 mb-6">
             <motion.span
-              initial={skipAnimations ? { width: "1.5rem" } : { width: 0 }}
+              initial={{ width: 0 }}
               animate={isLoaded ? { width: "1.5rem" } : { width: 0 }}
-              transition={{ duration: skipAnimations ? 0 : 0.5, delay: skipAnimations ? 0 : 0.1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               className="h-[2px] bg-[#8a1422] inline-block"
             />
             <span className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-[#5c4a47] uppercase">
@@ -391,12 +392,11 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             {/* Line 1 */}
             <CurtainReveal
               isActive={isLoaded}
-              skipAnimation={skipAnimations}
               delay={0.15}
               curtainColor="#7a0f1b"
               className="inline-block mb-1"
             >
-              <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
+              <span className="font-serif text-[30px] xs:text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 National Alliance for
               </span>
             </CurtainReveal>
@@ -404,12 +404,11 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             {/* Line 2 */}
             <CurtainReveal
               isActive={isLoaded}
-              skipAnimation={skipAnimations}
               delay={0.32}
               curtainColor="#7a0f1b"
               className="inline-block mb-1"
             >
-              <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
+              <span className="font-serif text-[30px] xs:text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 <span className="italic font-normal text-[#8a1422]">Sickle Cell</span> and
               </span>
             </CurtainReveal>
@@ -417,12 +416,11 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             {/* Line 3 */}
             <CurtainReveal
               isActive={isLoaded}
-              skipAnimation={skipAnimations}
               delay={0.48}
               curtainColor="#7a0f1b"
               className="inline-block"
             >
-              <span className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
+              <span className="font-serif text-[30px] xs:text-4xl sm:text-5xl lg:text-[62px] font-normal text-[#231618] leading-[1.12] tracking-tight block py-0.5 pr-2">
                 Thalassemia Control
               </span>
             </CurtainReveal>
@@ -433,12 +431,11 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             {/* Subtitle Line 1 */}
             <CurtainReveal
               isActive={isLoaded}
-              skipAnimation={skipAnimations}
               delay={0.62}
               curtainColor="#7a0f1b"
               className="inline-block mb-1"
             >
-              <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
+              <span className="text-[#5c4a47] text-xs xs:text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 Working together for awareness, early detection and community
               </span>
             </CurtainReveal>
@@ -446,12 +443,11 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             {/* Subtitle Line 2 */}
             <CurtainReveal
               isActive={isLoaded}
-              skipAnimation={skipAnimations}
               delay={0.76}
               curtainColor="#7a0f1b"
               className="inline-block mb-1"
             >
-              <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
+              <span className="text-[#5c4a47] text-xs xs:text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 support, so no family faces sickle cell disease or thalassemia
               </span>
             </CurtainReveal>
@@ -459,23 +455,22 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             {/* Subtitle Line 3 */}
             <CurtainReveal
               isActive={isLoaded}
-              skipAnimation={skipAnimations}
               delay={0.9}
               curtainColor="#7a0f1b"
               className="inline-block"
             >
-              <span className="text-[#5c4a47] text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
+              <span className="text-[#5c4a47] text-xs xs:text-sm sm:text-base leading-relaxed font-sans font-normal block py-0.5 pr-2">
                 unprepared.
               </span>
             </CurtainReveal>
           </div>
 
           {/* Primary & Secondary Call to Actions */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-8">
             <Link
               href="#about"
               onClick={(e) => handleScrollTo(e, "about")}
-              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] shadow-xs transition-all duration-200 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] shadow-xs transition-all duration-200 active:scale-[0.98]"
             >
               <span>Learn More</span>
               <ArrowDown className="w-3.5 h-3.5 -rotate-45 transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:translate-y-1" />
@@ -484,10 +479,10 @@ export const Hero: React.FC<HeroProps> = ({ isLoaded = true, skipAnimations = fa
             <Link
               href="#contact"
               onClick={(e) => handleScrollTo(e, "contact")}
-              className="group inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#231618] border-b border-[#231618] pb-0.5 hover:text-[#8a1422] hover:border-[#8a1422] transition-all duration-200"
+              className="group inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-white sm:text-[#231618] border-b border-white sm:border-[#231618] pb-0.5 hover:text-white/80 sm:hover:text-[#8a1422] hover:border-white/80 sm:hover:border-[#8a1422] transition-all duration-200"
             >
               <span>Get in Touch</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#8a1422] -rotate-45 transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:translate-x-1" />
+              <ArrowRight className="w-3.5 h-3.5 text-white sm:text-[#8a1422] -rotate-45 transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:translate-x-1" />
             </Link>
           </div>
         </motion.div>

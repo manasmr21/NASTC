@@ -13,23 +13,19 @@ import { Footer } from "@/components/Footer";
 import { SectionTracker } from "@/components/SectionTracker";
 
 export default function Home() {
-  const { isLoaded, hasLoadedOnce } = useSiteLoading();
-
-  // If the website was already loaded earlier in this window session,
-  // skip the curtain reveals and entrance delays when returning to Home.
-  const skipAnimations = hasLoadedOnce;
+  const { isLoaded } = useSiteLoading();
 
   return (
     <>
       <Navbar />
       <SectionTracker />
       <main className="flex-1">
-        <Hero isLoaded={isLoaded} skipAnimations={skipAnimations} />
-        <AboutSection skipAnimations={skipAnimations} />
+        <Hero isLoaded={isLoaded} />
+        <AboutSection />
         <CellExplorer />
-        <FocusSection isLoaded={isLoaded} skipAnimations={skipAnimations} />
+        <FocusSection isLoaded={isLoaded} />
         <GallerySection />
-        <MembersSection isLoaded={isLoaded} skipAnimations={skipAnimations} />
+        <MembersSection isLoaded={isLoaded} />
         <EnquirySection />
       </main>
       <Footer />

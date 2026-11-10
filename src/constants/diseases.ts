@@ -1,3 +1,5 @@
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
+
 export interface DiseaseInfo {
   id: string; // "sickle-cell" | "thalassemia"
   name: string;

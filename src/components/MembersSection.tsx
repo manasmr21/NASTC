@@ -63,13 +63,12 @@ interface MembersSectionProps {
   skipAnimations?: boolean;
 }
 
-export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true, skipAnimations = false }) => {
+export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const inViewTrigger = useInView(sectionRef, { once: true, amount: 0.15 });
+  const inViewTrigger = useInView(sectionRef, { once: true, amount: 0.15, margin: "0px 0px -60px 0px" });
 
   // Only animate when the section is in view AND the initial site loading is complete!
-  // If returning via client navigation, immediately revealed without delay
-  const hasRevealed = isLoaded && (skipAnimations || inViewTrigger);
+  const hasRevealed = isLoaded && inViewTrigger;
 
   return (
     <section
@@ -87,11 +86,10 @@ export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true,
       <div ref={sectionRef} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Header with Scroll Reveal */}
         <motion.div
-          initial={skipAnimations ? false : { opacity: 0, y: 25 }}
-          whileInView={skipAnimations ? undefined : { opacity: 1, y: 0 }}
-          animate={skipAnimations ? { opacity: 1, y: 0 } : undefined}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: skipAnimations ? 0 : 0.75, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 px-4"
         >
           {/* Eyebrow */}
@@ -207,7 +205,7 @@ export const MembersSection: React.FC<MembersSectionProps> = ({ isLoaded = true,
                     duration={0.52}
                     className="w-full mb-5"
                   >
-                    <div className="relative w-full h-[180px] sm:h-[200px] rounded-none overflow-hidden bg-[#faf5f0] border border-[#8a1422]/20 group-hover:border-[#8a1422]/40 transition-colors duration-300 flex items-center justify-center select-none">
+                    <div className="relative w-full h-[240px] xs:h-[260px] sm:h-[200px] rounded-none overflow-hidden bg-[#faf5f0] border border-[#8a1422]/20 group-hover:border-[#8a1422]/40 transition-colors duration-300 flex items-center justify-center select-none">
                       {member.photo ? (
                         <Image
                           src={member.photo}

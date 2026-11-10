@@ -1,4 +1,5 @@
 import { Achievement } from "@/types";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 export interface ExtendedAchievement extends Achievement {
   registrationNo?: string;
@@ -22,12 +23,12 @@ export const ACHIEVEMENTS_DATA: ExtendedAchievement[] = [
     year: "2026",
     category: "Community Outreach",
     location: "All 30 Districts, Odisha",
-    heroImage: "/images/gallery/gallery_r2_3.jpg",
+    heroImage: CLOUDINARY_ASSETS.achievements.udidMilestoneHero,
     gallery: [
-      "/images/gallery/gallery_r2_3.jpg",
-      "/images/gallery/gallery_r1_2.jpg",
-      "/images/gallery/gallery_r2_4.jpg",
-      "/images/gallery/gallery_r3_1.jpg",
+      CLOUDINARY_ASSETS.gallery.r2_3,
+      CLOUDINARY_ASSETS.gallery.r1_2,
+      CLOUDINARY_ASSETS.gallery.r2_4,
+      CLOUDINARY_ASSETS.gallery.r3_1,
     ],
     metrics: [
       {
@@ -85,22 +86,22 @@ export const ACHIEVEMENTS_DATA: ExtendedAchievement[] = [
     title: "A Landmark Achievement: State-Level Sickle Cell Awareness Programme & Doctor–Patient Live Interaction",
     tagline: "Together for a Sickle Cell-Free Future",
     shortDesc:
-      "A groundbreaking state-level symposium on 26th September 2026 at Hotel Atmaram, Jaydev Vihar, Bhubaneswar, bringing together the Mission Director (NHM), top government health authorities, senior hematologists, and patients on a unified live dialogue platform.",
+      "A groundbreaking state-level symposium on 26th September 2026 at Hotel Atmaram, Jaydev Vihar, Bhubaneswar, bringing together Dr. Ruby Khan (NHM, Madhya Pradesh), top government health authorities, senior hematologists, and patients on a unified live dialogue platform.",
     fullDesc:
-      "The National Alliance for Sickle Cell and Thalassemia Control (NASTC) achieved another major milestone by successfully organising a Sickle Cell Awareness Programme and Doctor–Patient Live Interaction on 26th September 2026 at Hotel Atmaram, Jaydev Vihar, Bhubaneswar, Odisha.\n\nThis programme marked an important step in NASTC's mission to bridge the gap between patients, medical professionals, and healthcare authorities.\n\nThe event brought together distinguished medical experts, government health officials, Sickle Cell patients, their families, and representatives of NASTC under one platform. The programme was graced by the Mission Director, National Health Mission (NHM), Odisha, as the Chief Guest, along with Dr. Dinabandhu Sahoo and Dr. Bijay Mohapatra from NHM, Odisha, and other distinguished guests.\n\nRenowned medical experts, including Prof. R. K. Jena, Prof. M. R. Mahapatra, Prof. T. K. Dolai, Prof. Jina Bhattacharyya, Prof. Maitreyee Bhattacharyya, Prof. H. Pati, and others, contributed their valuable knowledge and expertise.\n\nOne of the most significant aspects of this initiative was creating a common platform where patients could directly interact with experienced doctors, discuss their concerns, understand available healthcare facilities, and receive valuable guidance.\n\nOrganising such a programme with the participation of senior medical professionals and government health representatives was a proud achievement for NASTC, especially as a growing patient-support organisation.\n\nThis initiative demonstrated that NASTC is not merely building a patient network but actively working to connect patients with healthcare professionals, promote awareness, encourage collaboration, and improve access to healthcare services.\n\nFor NASTC, this was more than an event. It was a step towards building a stronger, more informed, and patient-centred Sickle Cell care ecosystem in Odisha.\n\nTogether for a Sickle Cell-Free Future.",
+      "The National Alliance for Sickle Cell and Thalassemia Control (NASTC) achieved another major milestone by successfully organising a Sickle Cell Awareness Programme and Doctor–Patient Live Interaction on 26th September 2026 at Hotel Atmaram, Jaydev Vihar, Bhubaneswar, Odisha.\n\nThis programme marked an important step in NASTC's mission to bridge the gap between patients, medical professionals, and healthcare authorities.\n\nThe event brought together distinguished medical experts, government health officials, Sickle Cell patients, their families, and representatives of NASTC under one platform. The programme was graced by Dr. Ruby Khan, National Health Mission (NHM), Madhya Pradesh, as the Chief Guest, along with Dr. Dinabandhu Sahoo and Dr. Bijay Mohapatra from NHM, Odisha, and other distinguished guests.\n\nRenowned medical experts, including Prof. R. K. Jena, Prof. M. R. Mahapatra, Prof. T. K. Dolai, Prof. Jina Bhattacharyya, Prof. Maitreyee Bhattacharyya, Prof. H. Pati, and others, contributed their valuable knowledge and expertise.\n\nOne of the most significant aspects of this initiative was creating a common platform where patients could directly interact with experienced doctors, discuss their concerns, understand available healthcare facilities, and receive valuable guidance.\n\nOrganising such a programme with the participation of senior medical professionals and government health representatives was a proud achievement for NASTC, especially as a growing patient-support organisation.\n\nThis initiative demonstrated that NASTC is not merely building a patient network but actively working to connect patients with healthcare professionals, promote awareness, encourage collaboration, and improve access to healthcare services.\n\nFor NASTC, this was more than an event. It was a step towards building a stronger, more informed, and patient-centred Sickle Cell care ecosystem in Odisha.\n\nTogether for a Sickle Cell-Free Future.",
     date: "26th September 2026",
     year: "2026",
     category: "Frontline Healthcare",
     location: "Hotel Atmaram, Jaydev Vihar, Bhubaneswar, Odisha",
     venue: "Hotel Atmaram, Jaydev Vihar, Bhubaneswar",
-    heroImage: "/images/gallery/gallery_r1_3.jpg",
+    heroImage: CLOUDINARY_ASSETS.achievements.symposiumHero,
     gallery: [
-      "/images/gallery/gallery_r1_3.jpg",
-      "/images/gallery/gallery_r1_1.jpg",
-      "/images/gallery/gallery_r2_2.jpg",
-      "/images/gallery/gallery_r1_2.jpg",
+      CLOUDINARY_ASSETS.gallery.r1_3,
+      CLOUDINARY_ASSETS.gallery.r1_1,
+      CLOUDINARY_ASSETS.gallery.r2_2,
+      CLOUDINARY_ASSETS.gallery.r1_2,
     ],
-    chiefGuest: "Mission Director, National Health Mission (NHM), Odisha",
+    chiefGuest: "Dr. Ruby Khan, National Health Mission (NHM), Madhya Pradesh",
     distinguishedGuests: [
       "Dr. Dinabandhu Sahoo (National Health Mission, Odisha)",
       "Dr. Bijay Mohapatra (National Health Mission, Odisha)",
@@ -121,8 +122,8 @@ export const ACHIEVEMENTS_DATA: ExtendedAchievement[] = [
       },
       {
         label: "Chief Guest",
-        value: "Mission Director",
-        subtext: "National Health Mission (NHM), Odisha",
+        value: "Dr. Ruby Khan",
+        subtext: "National Health Mission (NHM), Madhya Pradesh",
       },
       {
         label: "Medical Experts Panel",
@@ -137,7 +138,7 @@ export const ACHIEVEMENTS_DATA: ExtendedAchievement[] = [
     ],
     highlights: [
       "Convened on 26th September 2026 at Hotel Atmaram, Jaydev Vihar, Bhubaneswar, Odisha.",
-      "Chief Guest: Mission Director, National Health Mission (NHM), Odisha, reaffirming state health policy support.",
+      "Chief Guest: Dr. Ruby Khan, National Health Mission (NHM), Madhya Pradesh, reaffirming state health policy support.",
       "Honored presence and addresses by Dr. Dinabandhu Sahoo and Dr. Bijay Mohapatra from NHM, Odisha.",
       "Comprehensive expert panel featuring Prof. R. K. Jena, Prof. M. R. Mahapatra, Prof. T. K. Dolai, Prof. Jina Bhattacharyya, Prof. Maitreyee Bhattacharyya, Prof. H. Pati, and others.",
       "Created an unprecedented common platform enabling sickle cell patients to directly interact with leading doctors, clarify doubts, and receive clinical advice.",
@@ -148,7 +149,7 @@ export const ACHIEVEMENTS_DATA: ExtendedAchievement[] = [
     solution:
       "NASTC brought senior government health officials, top academic hematologists, and grassroot patients together into a single room. Instead of traditional lecture-only seminars, this event dedicated substantial time to open, direct live dialogue where patients and parents could voice personal struggles and receive authoritative, compassionate medical guidance.",
     impactStory:
-      "Patients and parents from various parts of Odisha shared their lived challenges directly with the Mission Director, NHM, and eminent professors of hematology. The interactive format cleared deep-seated anxieties about hydroxyurea therapy, emergency hospital protocols, and daily hydration management, while alerting authorities to on-ground supply realities.",
+      "Patients and parents from various parts of Odisha shared their lived challenges directly with Dr. Ruby Khan (NHM, Madhya Pradesh) and eminent professors of hematology. The interactive format cleared deep-seated anxieties about hydroxyurea therapy, emergency hospital protocols, and daily hydration management, while alerting authorities to on-ground supply realities.",
     quote: {
       text: "For NASTC, this was more than an event. It was a step towards building a stronger, more informed, and patient-centred Sickle Cell care ecosystem in Odisha.",
       author: "Organizing Committee",

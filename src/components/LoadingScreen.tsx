@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { Activity, Heart } from "lucide-react";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 interface LoadingScreenProps {
   onComplete?: () => void;
@@ -13,6 +14,14 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
   const [isMounted, setIsMounted] = useState(true);
+
+  useEffect(() => {
+    // Lock scrolling while the initial loading screen is active
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
 
   useEffect(() => {
     // Smooth progress increment from 0 to 100 over ~3.8 seconds

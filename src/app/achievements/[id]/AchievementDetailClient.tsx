@@ -163,7 +163,7 @@ export const AchievementDetailClient: React.FC<AchievementDetailClientProps> = (
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
+            <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 text-white text-xs">
               <span className="bg-black/60 backdrop-blur-xs px-3 py-1.5 rounded-none font-medium text-[11px] max-w-lg truncate">
                 Documentation: {achievement.title}
               </span>
@@ -384,25 +384,20 @@ export const AchievementDetailClient: React.FC<AchievementDetailClientProps> = (
 
             {/* Quote / Testimonial Box */}
             {achievement.quote && (
-              <div className="bg-gradient-to-r from-[#6e0e1a] to-[#8a1422] text-white p-8 sm:p-10 relative overflow-hidden rounded-none shadow-md">
+              <div className="bg-gradient-to-r from-[#6e0e1a] to-[#8a1422] text-white p-6 sm:p-10 relative overflow-hidden rounded-none shadow-md">
                 <Quote className="w-16 h-16 text-white/10 absolute -bottom-2 right-4 pointer-events-none" />
                 <p className="font-serif italic text-base sm:text-lg lg:text-xl text-white/95 leading-relaxed mb-5 relative z-10">
                   &ldquo;{achievement.quote.text}&rdquo;
                 </p>
-                <div className="relative z-10 border-t border-white/20 pt-4 flex items-center justify-between">
+                <div className="relative z-10 border-t border-white/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="font-sans font-bold text-sm text-white block">
+                    <span className="font-sans font-bold text-sm sm:text-base text-white block">
                       {achievement.quote.author}
                     </span>
-                    <span className="text-xs text-white/80 block">
+                    <span className="text-xs text-white/80 block mt-0.5 leading-normal">
                       {achievement.quote.role}
                     </span>
                   </div>
-                  {achievement.motto && (
-                    <span className="hidden sm:inline-block text-[11px] font-mono text-[#ff8595] uppercase tracking-wider font-semibold">
-                      {achievement.motto}
-                    </span>
-                  )}
                 </div>
               </div>
             )}
@@ -590,16 +585,16 @@ export const AchievementDetailClient: React.FC<AchievementDetailClientProps> = (
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActivePhoto(null)}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-8"
           >
             <div
-              className="relative max-w-5xl w-full h-[80vh] flex items-center justify-center"
+              className="relative max-w-5xl w-full h-[75vh] sm:h-[80vh] flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setActivePhoto(null)}
                 aria-label="Close photo preview"
-                className="absolute -top-10 right-0 text-white hover:text-[#ff8595] transition-colors flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold cursor-pointer"
+                className="absolute top-2 right-2 sm:-top-10 sm:right-0 bg-black/60 sm:bg-transparent px-2.5 py-1 sm:p-0 text-white hover:text-[#ff8595] transition-colors flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold cursor-pointer z-10 rounded-none"
               >
                 <span>Close</span>
                 <X className="w-5 h-5" />

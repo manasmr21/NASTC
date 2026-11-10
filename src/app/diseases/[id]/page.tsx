@@ -106,8 +106,8 @@ export default async function DiseaseDetailPage({ params }: PageProps) {
               </p>
 
               {/* Primary Defect Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#8a1422]/[0.06] border-l-3 border-[#8a1422] text-xs font-mono font-medium text-[#231618]">
-                <strong>Molecular Pathology:</strong> {disease.primaryDefect}
+              <div className="inline-flex flex-wrap items-baseline gap-1.5 px-3.5 py-2 bg-[#8a1422]/[0.06] border-l-3 border-[#8a1422] text-xs font-mono font-medium text-[#231618] max-w-full break-words">
+                <strong className="whitespace-nowrap">Molecular Pathology:</strong> <span>{disease.primaryDefect}</span>
               </div>
             </div>
 
@@ -246,16 +246,9 @@ export default async function DiseaseDetailPage({ params }: PageProps) {
                 <h4 className="font-serif text-base font-bold text-[#231618] mb-2">
                   Premarital Carrier Screening
                 </h4>
-                <p className="text-xs text-[#5c4a47] font-sans leading-relaxed mb-4">
+                <p className="text-xs text-[#5c4a47] font-sans leading-relaxed">
                   {disease.preventionAdvisory}
                 </p>
-                <Link
-                  href="/#enquiry"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#7a0f1b] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#520911] transition-colors rounded-none shadow-xs"
-                >
-                  <span>Request Genetic Consultation</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
             </div>
           </div>

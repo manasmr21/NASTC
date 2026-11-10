@@ -1,4 +1,5 @@
 import { Member } from "@/types";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 export const MEMBERS_DATA: Member[] = [
   {
@@ -7,7 +8,7 @@ export const MEMBERS_DATA: Member[] = [
     credentials: [
       "Professor, Dept. of Physiology, DRIEMS Institute of Medical Sciences",
     ],
-    photo: "",
+    photo: CLOUDINARY_ASSETS.members.drArpita,
   },
   {
     name: "Prof. Dr. R. K. Jena",
@@ -17,7 +18,7 @@ export const MEMBERS_DATA: Member[] = [
       "President : Indian Society of Hematology, 2019-20",
       "Secretary : Indian College of Hematology, Eastern Hematology Group, Odisha Hematology",
     ],
-    photo: "",
+    photo: CLOUDINARY_ASSETS.members.drRkJena,
   },
   {
     name: "Dr. Dinabandhu Sahoo",
@@ -25,7 +26,7 @@ export const MEMBERS_DATA: Member[] = [
     credentials: [
       "Former Team Leader, OSHSRC, National Health Mission, Odisha",
     ],
-    photo: "",
+    photo: CLOUDINARY_ASSETS.members.drDinabandhu,
   },
   {
     name: "Dr. Madhusmita Bal",
@@ -33,6 +34,6 @@ export const MEMBERS_DATA: Member[] = [
     credentials: [
       "Scientist-E, ICMR - RMRC, Bhubaneswar",
     ],
-    photo: "",
+    photo: CLOUDINARY_ASSETS.members.drMadhusmita,
   },
 ];

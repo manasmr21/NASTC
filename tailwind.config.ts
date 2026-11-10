@@ -20,6 +20,9 @@ const config: Config = {
       full: "9999px",
     },
     extend: {
+      screens: {
+        xs: "480px",
+      },
       colors: {
         brand: {
           DEFAULT: "#8a1422",

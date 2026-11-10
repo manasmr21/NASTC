@@ -1,4 +1,5 @@
 import { GalleryItem } from "@/types";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 export interface GalleryPhoto {
   id: string;
@@ -16,19 +17,19 @@ export interface GalleryPhoto {
 
 export const ROW_1 = [
   {
-    src: "/images/gallery/gallery_r1_1.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r1_1,
     alt: "Physician clinical consultation and screening session",
     width: 606,
     height: 250,
   },
   {
-    src: "/images/gallery/gallery_r1_2.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r1_2,
     alt: "NASTC volunteer outreach youth team",
     width: 502,
     height: 250,
   },
   {
-    src: "/images/gallery/gallery_r1_3.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r1_3,
     alt: "Medical seminar and awareness address by NASTC leadership",
     width: 496,
     height: 250,
@@ -37,25 +38,25 @@ export const ROW_1 = [
 
 export const ROW_2 = [
   {
-    src: "/images/gallery/gallery_r2_1.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_1,
     alt: "Pediatric screening and oral examination checkup",
     width: 408,
     height: 204,
   },
   {
-    src: "/images/gallery/gallery_r2_2.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_2,
     alt: "College campus educational presentation on hemoglobinopathies",
     width: 416,
     height: 204,
   },
   {
-    src: "/images/gallery/gallery_r2_3.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_3,
     alt: "Volunteers recording patient registration and screening details",
     width: 414,
     height: 204,
   },
   {
-    src: "/images/gallery/gallery_r2_4.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_4,
     alt: "Community awareness canopy and field mobilization desk",
     width: 350,
     height: 204,
@@ -64,19 +65,19 @@ export const ROW_2 = [
 
 export const ROW_3 = [
   {
-    src: "/images/gallery/gallery_r3_1.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r3_1,
     alt: "Participants queueing at outdoor hemoglobin screening tents",
     width: 538,
     height: 196,
   },
   {
-    src: "/images/gallery/gallery_r3_2.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r3_2,
     alt: "Community educational wall mural painting initiative",
     width: 528,
     height: 196,
   },
   {
-    src: "/images/gallery/gallery_r3_3.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r3_3,
     alt: "Environmental health and community sapling plantation drive",
     width: 538,
     height: 196,
@@ -86,7 +87,7 @@ export const ROW_3 = [
 export const GALLERY_COLLECTION: GalleryPhoto[] = [
   {
     id: "gal-1",
-    src: "/images/gallery/gallery_r1_1.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r1_1,
     alt: "Physician clinical consultation and screening session",
     title: "Clinical Consultation & Diagnostic Guidance",
     category: "medical",
@@ -99,7 +100,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-2",
-    src: "/images/gallery/gallery_r1_2.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r1_2,
     alt: "NASTC volunteer outreach youth team",
     title: "NASTC Volunteer Network & Patient Advocates",
     category: "community",
@@ -112,7 +113,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-3",
-    src: "/images/gallery/gallery_r1_3.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r1_3,
     alt: "Medical seminar and awareness address by NASTC leadership",
     title: "State-Level Sickle Cell Symposium & Keynote",
     category: "medical",
@@ -125,7 +126,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-4",
-    src: "/images/gallery/gallery_r2_1.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_1,
     alt: "Pediatric screening and oral examination checkup",
     title: "Pediatric Patient Health & Dental Examination",
     category: "medical",
@@ -138,7 +139,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-5",
-    src: "/images/gallery/gallery_r2_2.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_2,
     alt: "College campus educational presentation on hemoglobinopathies",
     title: "College Campus Hemoglobin Genetics Forum",
     category: "awareness",
@@ -151,7 +152,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-6",
-    src: "/images/gallery/gallery_r2_3.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_3,
     alt: "Volunteers recording patient registration and screening details",
     title: "UDID Card Guidance & Patient Registration Desk",
     category: "community",
@@ -164,7 +165,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-7",
-    src: "/images/gallery/gallery_r2_4.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r2_4,
     alt: "Community awareness canopy and field mobilization desk",
     title: "Community Outreach & Helpdesk Canopy",
     category: "community",
@@ -177,7 +178,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-8",
-    src: "/images/gallery/gallery_r3_1.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r3_1,
     alt: "Participants queueing at outdoor hemoglobin screening tents",
     title: "Community Blood Screening Camp",
     category: "community",
@@ -190,7 +191,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-9",
-    src: "/images/gallery/gallery_r3_2.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r3_2,
     alt: "Community educational wall mural painting initiative",
     title: "Youth Art & Creative Expression Against Stigma",
     category: "awareness",
@@ -203,7 +204,7 @@ export const GALLERY_COLLECTION: GalleryPhoto[] = [
   },
   {
     id: "gal-10",
-    src: "/images/gallery/gallery_r3_3.jpg",
+    src: CLOUDINARY_ASSETS.gallery.r3_3,
     alt: "Environmental health and community sapling plantation drive",
     title: "Community Health & Environmental Wellness Drive",
     category: "awareness",

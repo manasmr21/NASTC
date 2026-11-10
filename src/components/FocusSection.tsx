@@ -201,14 +201,16 @@ interface FocusSectionProps {
   skipAnimations?: boolean;
 }
 
-export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true, skipAnimations = false }) => {
+export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const inViewTrigger = useInView(carouselRef, { once: true, amount: 0.15 });
+  const inViewTrigger = useInView(carouselRef, { once: true, amount: 0.2, margin: "0px 0px -50px 0px" });
+
+  // Touch swipe support for mobile
+  const touchStartX = useRef<number | null>(null);
 
   // Only animate when the section is in view AND the initial site loading is complete!
-  // If returning via client navigation, immediately revealed without delay
-  const hasRevealed = isLoaded && (skipAnimations || inViewTrigger);
+  const hasRevealed = isLoaded && inViewTrigger;
 
   const activeObjective = OBJECTIVES[currentIndex];
 
@@ -218,6 +220,23 @@ export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true, ski
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev - 1 + OBJECTIVES.length) % OBJECTIVES.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(deltaX) > 35) {
+      if (deltaX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+    touchStartX.current = null;
   };
 
   return (
@@ -236,11 +255,10 @@ export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true, ski
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Section Header with Scroll Reveal */}
         <motion.div
-          initial={skipAnimations ? false : { opacity: 0, y: 25 }}
-          whileInView={skipAnimations ? undefined : { opacity: 1, y: 0 }}
-          animate={skipAnimations ? { opacity: 1, y: 0 } : undefined}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: skipAnimations ? 0 : 0.75, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-4"
         >
           {/* Eyebrow */}
@@ -264,8 +282,13 @@ export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true, ski
           </p>
         </motion.div>
 
-        {/* Carousel Slide Card Container */}
-        <div ref={carouselRef} className="relative w-full max-w-4xl mx-auto">
+        {/* Carousel Slide Card Container with Touch Swipe Gestures */}
+        <div
+          ref={carouselRef}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative w-full max-w-4xl mx-auto"
+        >
           <AnimatePresence mode="wait">
             <div
               key={activeObjective.id}
@@ -438,20 +461,20 @@ export const FocusSection: React.FC<FocusSectionProps> = ({ isLoaded = true, ski
             </div>
 
             {/* Right: Previous & Next Buttons with Rectilinear Styling */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <button
                 onClick={handlePrev}
                 aria-label="Previous Objective"
-                className="group inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-none font-semibold text-xs tracking-wider uppercase text-[#231618] bg-transparent border border-[#231618]/25 hover:bg-[#7a0f1b] hover:border-[#7a0f1b] hover:text-white transition-all duration-200 cursor-pointer active:scale-95"
+                className="group inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-none font-semibold text-xs tracking-wider uppercase text-[#231618] bg-transparent border border-[#231618]/25 hover:bg-[#7a0f1b] hover:border-[#7a0f1b] hover:text-white transition-all duration-200 cursor-pointer active:scale-95"
               >
                 <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
-                <span className="hidden sm:inline">Prev</span>
+                <span>Prev</span>
               </button>
 
               <button
                 onClick={handleNext}
                 aria-label="Next Objective"
-                className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-none font-semibold text-xs tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 cursor-pointer shadow-xs active:scale-95"
+                className="group inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-none font-semibold text-xs tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 cursor-pointer shadow-xs active:scale-95"
               >
                 <span>Next</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />

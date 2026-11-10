@@ -113,13 +113,13 @@ export const EnquirySection: React.FC = () => {
       id="enquiry"
       className="relative w-full bg-[#faf5f0] text-[#231618] py-14 sm:py-18 lg:py-20 border-t border-[#231618]/[0.08] overflow-hidden select-none"
     >
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 xl:gap-16 items-center">
           {/* Left Column: Direct Assistance Tag, Editorial Heading & Subtitle */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex flex-col justify-center"
           >
@@ -131,14 +131,14 @@ export const EnquirySection: React.FC = () => {
               <motion.span
                 initial={{ width: 0 }}
                 whileInView={{ width: "2.5rem" }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="h-[1.5px] bg-[#8a1422]/60 inline-block"
               />
             </div>
 
             {/* Editorial Heading */}
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#231618] font-normal leading-[1.08] tracking-tight">
+            <h2 className="font-serif text-3xl xs:text-4xl sm:text-5xl lg:text-6xl text-[#231618] font-normal leading-[1.08] tracking-tight">
               Send an{" "}
               <span className="italic text-[#8a1422] block sm:inline lg:block">
                 Enquiry
@@ -146,7 +146,7 @@ export const EnquirySection: React.FC = () => {
             </h2>
 
             {/* Subtitle Description */}
-            <p className="mt-5 sm:mt-6 text-sm sm:text-base text-[#5c4a47] font-sans font-normal leading-relaxed max-w-md">
+            <p className="mt-4 sm:mt-6 text-sm sm:text-base text-[#5c4a47] font-sans font-normal leading-relaxed max-w-md">
               Need guidance regarding screening centers, genetic counseling, or program
               participation? Submit your query below and our team will get in touch with you.
             </p>
@@ -156,12 +156,12 @@ export const EnquirySection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
             transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 w-full max-w-2xl mx-auto lg:max-w-none"
           >
             <div className="relative">
-              <div className="relative bg-[#fcf9f5] border border-[#8a1422]/30 p-6 sm:p-9 lg:p-10 rounded-none shadow-xs">
+              <div className="relative bg-[#fcf9f5] border border-[#8a1422]/30 p-5 sm:p-9 lg:p-10 rounded-none shadow-xs">
                 {/* Four Corner Crosshairs matching architectural site design */}
                 <div className="absolute -top-1.5 -left-1.5 w-3 h-3 text-[#8a1422]/50 font-mono text-[10px] leading-none select-none pointer-events-none">
                   +

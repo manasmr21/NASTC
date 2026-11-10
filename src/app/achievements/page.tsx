@@ -75,37 +75,37 @@ export default function AchievementsPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
+              className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto"
             >
-              <div className="bg-white/80 backdrop-blur-xs p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
+              <div className="bg-white/80 backdrop-blur-xs p-3.5 sm:p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
                 <span className="block font-serif text-2xl sm:text-3xl font-bold text-[#8a1422]">
                   470+
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
+                <span className="text-[10px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
                   Patients Connected
                 </span>
               </div>
-              <div className="bg-white/80 backdrop-blur-xs p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
+              <div className="bg-white/80 backdrop-blur-xs p-3.5 sm:p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
                 <span className="block font-serif text-2xl sm:text-3xl font-bold text-[#8a1422]">
                   100+
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
+                <span className="text-[10px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
                   UDID Cards Facilitated
                 </span>
               </div>
-              <div className="bg-white/80 backdrop-blur-xs p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
+              <div className="bg-white/80 backdrop-blur-xs p-3.5 sm:p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
                 <span className="block font-serif text-2xl sm:text-3xl font-bold text-[#8a1422]">
                   30
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
+                <span className="text-[10px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
                   Districts Covered
                 </span>
               </div>
-              <div className="bg-white/80 backdrop-blur-xs p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
+              <div className="bg-white/80 backdrop-blur-xs p-3.5 sm:p-5 rounded-none border border-[#231618]/[0.08] text-center shadow-xs">
                 <span className="block font-serif text-2xl sm:text-3xl font-bold text-[#8a1422]">
                   Live
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
+                <span className="text-[10px] sm:text-xs font-medium text-[#5c4a47] uppercase tracking-wider mt-1 block">
                   Doctor–Patient Forum
                 </span>
               </div>
@@ -224,40 +224,6 @@ export default function AchievementsPage() {
                 </div>
               </motion.article>
             ))}
-          </div>
-        </section>
-
-        {/* Collaborative Invitation Banner */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 mt-20">
-          <div className="relative bg-gradient-to-r from-[#6e0e1a] via-[#8a1422] to-[#540812] text-white p-8 sm:p-12 lg:p-14 overflow-hidden border border-[#ff8595]/20 shadow-xl">
-            <div className="relative z-10 max-w-3xl">
-              <span className="text-[11px] sm:text-xs font-bold tracking-widest text-[#ff8595] uppercase block mb-2">
-                Join the Movement
-              </span>
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
-                Partner with NASTC for Your District or Campus
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85 font-sans leading-relaxed mb-6">
-                Whether you represent a college aiming to host a hemoglobin genetics seminar, a hospital
-                seeking patient registry integration, or a community organization planning a carrier
-                screening camp, our medical and outreach leadership is ready to collaborate.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="/#enquiry"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#7a0f1b] font-semibold text-xs uppercase tracking-wider hover:bg-[#faf5f0] transition-colors"
-                >
-                  <span>Submit Partnership Request</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <a
-                  href="mailto:official.nastc@gmail.com?subject=Partnership%20with%20NASTC"
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-white/60 text-white font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition-colors"
-                >
-                  <span>Email Official Secretariat</span>
-                </a>
-              </div>
-            </div>
           </div>
         </section>
       </main>

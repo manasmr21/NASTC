@@ -12,6 +12,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  Camera,
+  Heart,
 } from "lucide-react";
 
 /* Clean Inline Instagram Icon */
@@ -31,7 +33,8 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4"
   </svg>
 );
 import { motion } from "motion/react";
-import { CONTACT_DATA } from "@/data/nastcData";
+import { CONTACT_DATA, JOIN_ALLIANCE_FORM_URL } from "@/data/nastcData";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 /* Official NASTC Circular Logo Emblem in Footer */
 const FooterEmblem: React.FC = () => (
@@ -86,7 +89,7 @@ export const Footer: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-6 z-10"
+          className="relative max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 py-8 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-6 z-10"
         >
           {/* Left Title & Mission Subtitle */}
           <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-3 sm:gap-4 text-center sm:text-left">
@@ -100,14 +103,15 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Right Action Button: Rectilinear (0 border-radius) with signature white inversion hover */}
-          <Link
-            href="#enquiry"
-            onClick={handleScrollToEnquiry}
+          <a
+            href={JOIN_ALLIANCE_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-none font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-white bg-[#7a0f1b] border border-[#7a0f1b] hover:bg-white hover:text-[#7a0f1b] hover:border-[#7a0f1b] transition-all duration-200 shadow-xs active:scale-[0.98] flex-shrink-0 cursor-pointer"
           >
-            <span>Get Involved</span>
+            <span>Join Alliance</span>
             <ArrowRight className="w-3.5 h-3.5 text-white group-hover:text-[#7a0f1b] transition-all duration-200 group-hover:translate-x-1" />
-          </Link>
+          </a>
         </motion.div>
       </div>
 
@@ -118,7 +122,7 @@ export const Footer: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16"
+          className="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16"
         >
           {/* Top Row: Brand & Society Title */}
           <div className="flex items-center gap-3.5 sm:gap-4">
@@ -207,30 +211,48 @@ export const Footer: React.FC = () => {
               <h4 className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase mb-3 font-sans">
                 QUICK LINKS
               </h4>
-                <ul className="space-y-2 font-sans text-xs mb-5">
-                  <li>
-                    <Link
-                      href="/achievements"
-                      className="inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-colors group"
-                    >
-                      <Award className="w-3.5 h-3.5 text-[#ff8595]" />
-                      <span className="underline underline-offset-2">Achievements & Milestones</span>
-                    </Link>
-                  </li>
-                </ul>
+              <ul className="space-y-2.5 font-sans text-xs mb-5">
+                <li>
+                  <Link
+                    href="/gallery"
+                    className="inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-colors group"
+                  >
+                    <Camera className="w-3.5 h-3.5 text-[#ff8595]" />
+                    <span className="underline underline-offset-2">Photographic Gallery</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/donate"
+                    className="inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-colors group"
+                  >
+                    <Heart className="w-3.5 h-3.5 text-[#ff8595]" />
+                    <span className="underline underline-offset-2">Donations</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/achievements"
+                    className="inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-colors group"
+                  >
+                    <Award className="w-3.5 h-3.5 text-[#ff8595]" />
+                    <span className="underline underline-offset-2">Achievements & Milestones</span>
+                  </Link>
+                </li>
+              </ul>
 
-                <h4 className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase mb-2.5 font-sans">
-                  SOCIALS
-                </h4>
-                <a
-                  href="https://www.instagram.com/official.nastc?xtok=eWhkbHpjeWoydmZq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs text-white/90 hover:text-[#ff8595] transition-colors group"
-                >
-                  <InstagramIcon className="w-4 h-4 text-[#ff8595] group-hover:scale-110 transition-transform" />
-                  <span className="font-sans">@official.nastc</span>
-                </a>
+              <h4 className="text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase mb-2.5 font-sans">
+                SOCIALS
+              </h4>
+              <a
+                href="https://www.instagram.com/official.nastc?xtok=eWhkbHpjeWoydmZq"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs text-white/90 hover:text-[#ff8595] transition-colors group"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#ff8595] group-hover:scale-110 transition-transform" />
+                <span className="font-sans">@official.nastc</span>
+              </a>
             </div>
           </div>
 

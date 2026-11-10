@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion, type Variants } from "motion/react";
+import { CLOUDINARY_ASSETS } from "@/utils/cloudinary";
 
 const textContainerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -34,11 +35,11 @@ interface AboutSectionProps {
   skipAnimations?: boolean;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ skipAnimations = false }) => {
+export const AboutSection: React.FC<AboutSectionProps> = () => {
   return (
     <section
       id="about"
-      className="relative min-h-screen py-20 sm:py-28 lg:py-36 bg-[#faf5f0] text-[#231618] overflow-hidden flex items-center"
+      className="relative min-h-screen py-16 sm:py-24 lg:py-36 bg-[#faf5f0] text-[#231618] overflow-hidden flex items-center"
     >
       {/* Giant Faint Typography Watermark in Top-Right Background */}
       <div
@@ -51,14 +52,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ skipAnimations = fal
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-14 items-center">
 
-          {/* Left Column: Architectural Cellular Artwork Collage with Smooth Reveal */}
+          {/* Left Column: Architectural Cellular Artwork Collage (Hidden on Mobile View) */}
           <motion.div
-            initial={skipAnimations ? false : { opacity: 0, scale: 0.96, y: 20 }}
-            whileInView={skipAnimations ? undefined : { opacity: 1, scale: 1, y: 0 }}
-            animate={skipAnimations ? { opacity: 1, scale: 1, y: 0 } : undefined}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: skipAnimations ? 0 : 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex items-center justify-center lg:justify-start"
+            initial={{ opacity: 0, scale: 0.96, y: 24 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden lg:flex lg:col-span-6 items-center justify-center lg:justify-start"
           >
             {/* Architectural Arch & Stepped Collage Composition */}
             <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[430px] group">
@@ -94,12 +94,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ skipAnimations = fal
 
           {/* Right Column: Editorial Typography Emerging From Left to Right */}
           <motion.div
-            initial={skipAnimations ? "visible" : "hidden"}
-            whileInView={skipAnimations ? undefined : "visible"}
-            animate={skipAnimations ? "visible" : undefined}
-            viewport={{ once: true, amount: 0.15 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
             variants={textContainerVariants}
-            className="lg:col-span-6 flex flex-col justify-center max-w-xl lg:max-w-none"
+            className="lg:col-span-6 flex flex-col justify-center max-w-2xl lg:max-w-none"
           >
             {/* Eyebrow Label with Accent Hairline Bar */}
             <motion.div variants={emergeLeftVariants} className="flex items-center gap-3.5 mb-6">
@@ -109,7 +108,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ skipAnimations = fal
               <motion.span
                 initial={{ width: 0 }}
                 whileInView={{ width: "3.5rem" }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.2, margin: "0px 0px -50px 0px" }}
                 transition={{ duration: 0.6, delay: 0.25 }}
                 className="h-[1.5px] bg-[#5c4a47]/30 inline-block"
               />

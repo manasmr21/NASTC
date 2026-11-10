@@ -94,7 +94,7 @@ export const SectionTracker: React.FC = () => {
       onMouseLeave={() => {
         if (!isDragging) setIsHovered(false);
       }}
-      className="fixed right-0 z-50 select-none flex items-center will-change-transform"
+      className="fixed right-0 z-50 select-none hidden md:flex items-center will-change-transform"
     >
       {/* Compact Outer Pill Container */}
       <div className="flex items-center rounded-l-full bg-[#faf5f0]/95 backdrop-blur-md border-y border-l border-[#8a1422]/30 shadow-md shadow-[#8a1422]/10 p-0.5 pl-2 py-0.5 transition-all duration-200 ease-out">

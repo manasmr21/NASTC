@@ -1,5 +1,9 @@
 import { ContactInfo } from "@/types";
 
+export const JOIN_ALLIANCE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdFLc4ARN7McC7dCn4v2QehmPUFLv3bkYvrPrLpA684J3xqWw/viewform?usp=publish-editor";
+
+
 export const CONTACT_DATA: ContactInfo = {
   address: {
     line1: "Plot No-1255/1613, Shree Ganesh Vihar",
