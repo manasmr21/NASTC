@@ -36,12 +36,15 @@ export const EnquirySection: React.FC = () => {
 
     setStatus("submitting");
 
-    const serviceId =
-      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_u7b6mmo";
-    const templateId =
-      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_wbwyqjy";
-    const publicKey =
-      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "2Xxth4eOh5xRFBvGb";
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
+
+    if (!serviceId || !templateId || !publicKey) {
+      console.error("EmailJS configuration is missing. Ensure NEXT_PUBLIC_EMAILJS_* environment variables are set.");
+      setStatus("error");
+      return;
+    }
 
     // Comprehensive parameter mapping to match any template field naming in EmailJS
     const templateParams = {
