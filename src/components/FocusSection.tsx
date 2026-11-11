@@ -22,9 +22,33 @@ interface ObjectiveItem {
 
 const OBJECTIVES: ObjectiveItem[] = [
   {
-    id: "awareness",
+    id: "healthcare",
     number: "01",
-    tabTitle: "01 · Awareness & Education",
+    tabTitle: "01 · Healthcare Access",
+    titlePrimary: "Comprehensive Healthcare",
+    titleSecondary: "Access & Management",
+    desc: "The Society's first objective is to make affordable, accessible and high-quality healthcare available to every person living with Sickle Cell Disease (SCD) or Thalassemia, from initial screening to advanced treatment, building an unbroken continuum of lifelong care.",
+    pillars: [
+      {
+        heading: "Accurate Diagnosis & Early Detection",
+        text: "Promoting solubility testing for initial screening and automated HPLC for confirmatory diagnosis, ensuring carriers and patients are identified accurately and early.",
+      },
+      {
+        heading: "Treatment & Clinical Management",
+        text: "Delivering hydroxyurea therapy, safe blood transfusion services, iron chelation to avert organ damage, pain crisis management, infection prophylaxis, and early prenatal diagnosis.",
+      },
+      {
+        heading: "Network of Care & Patient Registries",
+        text: "Developing equipped centres from primary health posts to tertiary hospitals, staffed by trained specialists and linked via integrated registries for continuous longitudinal care.",
+      },
+    ],
+    expectedOutcome:
+      "Patients receive timely, standardised and affordable care close to home, with fewer complications, fewer hospitalisations and better quality of life.",
+  },
+  {
+    id: "awareness",
+    number: "02",
+    tabTitle: "02 · Awareness & Education",
     titlePrimary: "Awareness, Education &",
     titleSecondary: "Community Mobilization",
     desc: "Demystifying sickle cell disease and thalassemia through proactive, evidence-based educational campaigns to dispel deep-rooted societal taboos across schools, colleges, and rural communities.",
@@ -47,8 +71,8 @@ const OBJECTIVES: ObjectiveItem[] = [
   },
   {
     id: "screening",
-    number: "02",
-    tabTitle: "02 · Screening & Detection",
+    number: "03",
+    tabTitle: "03 · Screening & Detection",
     titlePrimary: "Early Detection, Screening &",
     titleSecondary: "Genetic Counseling",
     desc: "Promoting early diagnostic interventions and systematic population screening via high-precision testing to identify carriers before marriage and birth, preventing severe hemoglobinopathy manifestations.",
@@ -71,8 +95,8 @@ const OBJECTIVES: ObjectiveItem[] = [
   },
   {
     id: "clinical",
-    number: "03",
-    tabTitle: "03 · Clinical Care & Access",
+    number: "04",
+    tabTitle: "04 · Clinical Care & Protocols",
     titlePrimary: "Comprehensive Clinical Care &",
     titleSecondary: "Treatment Access",
     desc: "Ensuring affected individuals and warriors receive protocol-driven clinical care, essential disease-modifying therapies, and safe transfusion support without facing catastrophic economic ruin.",
@@ -95,8 +119,8 @@ const OBJECTIVES: ObjectiveItem[] = [
   },
   {
     id: "support",
-    number: "04",
-    tabTitle: "04 · Patient & Family Support",
+    number: "05",
+    tabTitle: "05 · Patient & Family Support",
     titlePrimary: "Patient and Family",
     titleSecondary: "Support Systems",
     desc: "SCD and Thalassemia affect far more than the body. Repeated hospital visits, chronic pain, dependence on transfusions and financial strain take a heavy psychological and social toll on patients and on the families who care for them. The fourth objective addresses this wider burden.",
@@ -119,8 +143,8 @@ const OBJECTIVES: ObjectiveItem[] = [
   },
   {
     id: "collaboration",
-    number: "05",
-    tabTitle: "05 · Collaboration & Partnerships",
+    number: "06",
+    tabTitle: "06 · Collaboration & Partnerships",
     titlePrimary: "Collaboration and",
     titleSecondary: "Strategic Partnerships",
     desc: "Controlling SCD and Thalassemia across a country as large and diverse as India is beyond the capacity of any single organisation. The fifth objective is to build strong partnerships so that efforts are coordinated, resourced and sustained.",

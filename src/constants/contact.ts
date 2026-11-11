@@ -1,7 +1,7 @@
 import { ContactInfo } from "@/types";
 
 export const JOIN_ALLIANCE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSdFLc4ARN7McC7dCn4v2QehmPUFLv3bkYvrPrLpA684J3xqWw/viewform?usp=publish-editor";
+  "https://docs.google.com/forms/d/e/1FAIpQLSeV6Hy8kFj5PvXG5k02aPTgslNOaSmjScJ8F1vIjyVclYeakg/viewform?usp=header";
 
 
 export const CONTACT_DATA: ContactInfo = {

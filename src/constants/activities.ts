@@ -17,5 +17,7 @@ export const ACTIVITIES_DATA: ActivityEvent[] = [
   },
 ];
 
-export const GOOGLE_FORM_URL = ""; // Fill when official Google Form is available
+import { JOIN_ALLIANCE_FORM_URL } from "./contact";
+
+export const GOOGLE_FORM_URL = JOIN_ALLIANCE_FORM_URL;
 
